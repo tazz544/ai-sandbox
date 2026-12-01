@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HeliRoute · Profile minimów</title>
+<script src="28f095c7-5954-4000-8922-81e861a0036f">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0E13}
+a{color:#6CB4FF}a:hover{color:#A6D2FF}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;background:#0A0E13;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#E6EDF3">
+<div aria-hidden="true" style="pointer-events:none">
+<dc-import name="Wynik" hint-size="100%,1800px">
+</dc-import>
+</div>
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(4,7,10,.66)">
+</div>
+<div role="dialog" aria-modal="true" aria-labelledby="pm-title" style="position:absolute;top:96px;left:50%;transform:translateX(-50%);width:1040px;max-width:calc(100% - 32px);box-sizing:border-box;background:#111821;border:1px solid #2E3B4C;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.55);font-family:'IBM Plex Sans',system-ui,sans-serif;color:#E6EDF3;font-size:14px;line-height:1.45;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid #253241">
+<div style="flex:1">
+<h2 id="pm-title" style="margin:0;font-size:20px;font-weight:600">Profile minimów</h2>
+<span style="font-size:13px;color:#9AA7B6">Progi to wartości demonstracyjne. Zweryfikuj je z instruktorem przed realnym użyciem.</span>
+</div>
+<a href="Wynik.dc.html" aria-label="Zamknij" style="flex:0 0 44px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#9AA7B6;display:grid;place-items:center;cursor:pointer;padding:0;border:1px solid #2E3B4C;color:#E6EDF3">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 6l12 12M18 6L6 18">
+</path>
+</svg>
+</a>
+</div>
+<div style="display:flex;flex-wrap:wrap">
+<nav aria-label="Lista profili" style="flex:1 1 240px;max-width:100%;box-sizing:border-box;padding:20px;border-right:1px solid #253241;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Wbudowane</span>
+<button type="button" aria-pressed="false" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:56px;padding:10px 12px;border-radius:10px;border:1px solid #253241;background:#0D1218;color:#E6EDF3;text-align:left;cursor:pointer;font-size:14px">
+<span style="font-weight:500">Standardowy VFR</span>
+<span style="font-size:12px;color:#9AA7B6">Tylko do odczytu</span>
+</button>
+<button type="button" aria-pressed="false" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:56px;padding:10px 12px;border-radius:10px;border:1px solid #253241;background:#0D1218;color:#E6EDF3;text-align:left;cursor:pointer;font-size:14px">
+<span style="font-weight:500">Konserwatywny</span>
+<span style="font-size:12px;color:#9AA7B6">Tylko do odczytu</span>
+</button>
+<span style="font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 4px">Własne</span>
+<button type="button" aria-pressed="true" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:56px;padding:10px 12px;border-radius:10px;border:1px solid #4DA3FF;background:rgba(77,163,255,.1);color:#E6EDF3;text-align:left;cursor:pointer;font-size:14px">
+<span style="font-weight:500">Moje minima zimowe</span>
+<span style="font-size:12px;color:#9AA7B6">Na bazie Standardowy VFR · 9 zmian</span>
+</button>
+<button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box;border-style:dashed;background:transparent;justify-content:flex-start;margin-top:4px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 5v14M5 12h14">
+</path>
+</svg>Nowy profil</button>
+<p style="margin:8px 0 0;font-size:12px;color:#9AA7B6">Profile własne zapisujemy tylko w tej przeglądarce.</p>
+</nav>
+<div style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:20px 24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px">
+<label for="pname" style="font-size:12px;font-weight:500;color:#8796A8;letter-spacing:.02em">Nazwa profilu</label>
+<div style="display:flex;align-items:center;gap:10px;background:#0D1218;border:1px solid #2E3B4C;border-radius:10px;box-sizing:border-box;padding:0 12px;min-height:44px">
+<input id="pname" type="text" value="Moje minima zimowe" style="flex:1;min-width:0;background:transparent;border:0;color:#E6EDF3;font-size:15px;padding:6px 0">
+</div>
+</div>
+<button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="8" y="8" width="12" height="12" rx="2">
+</rect>
+<path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3">
+</path>
+</svg>Duplikuj</button>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px 14px;align-items:center">
+<span style="font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase">Parametr</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase;color:#E3A72F">
+<span style="display:flex">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>Warunki graniczne, gdy</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase;color:#FF6F69">
+<span style="display:flex">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>Nie lecieć, gdy</span>
+<div style="font-weight:500;font-size:13px">Widzialność<div style="font-size:11px;color:#9AA7B6">m</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&lt;</span>
+<input type="text" aria-label="Widzialność, warunki graniczne poniżej" value="6000" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">m</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&lt;</span>
+<input type="text" aria-label="Widzialność, nie lecieć poniżej" value="2000" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">m</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="font-weight:500;font-size:13px">Pułap chmur<div style="font-size:11px;color:#9AA7B6">ft AGL</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&lt;</span>
+<input type="text" aria-label="Pułap, warunki graniczne poniżej" value="2000" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">ft</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&lt;</span>
+<input type="text" aria-label="Pułap, nie lecieć poniżej" value="800" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">ft</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="font-weight:500;font-size:13px">Separacja od chmur<div style="font-size:11px;color:#9AA7B6">nad wys. przelotu</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #2E3B4C;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">+</span>
+<input type="text" aria-label="Separacja, warunki graniczne poniżej" value="500" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">ft</span>
+</div>
+<div style="display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px dashed #2E3B4C;border-radius:8px;color:#9AA7B6;font-size:12px;box-sizing:border-box">pułap &lt; wys. przelotu</div>
+<div style="font-weight:500;font-size:13px">Wiatr średni<div style="font-size:11px;color:#9AA7B6">kt</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&gt;</span>
+<input type="text" aria-label="Wiatr, warunki graniczne powyżej" value="20" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">kt</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&gt;</span>
+<input type="text" aria-label="Wiatr, nie lecieć powyżej" value="30" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">kt</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="font-weight:500;font-size:13px">Porywy<div style="font-size:11px;color:#9AA7B6">kt</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&gt;</span>
+<input type="text" aria-label="Porywy, warunki graniczne powyżej" value="25" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">kt</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&gt;</span>
+<input type="text" aria-label="Porywy, nie lecieć powyżej" value="35" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">kt</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="font-weight:500;font-size:13px">Porywy − wiatr średni<div style="font-size:11px;color:#9AA7B6">kt</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&gt;</span>
+<input type="text" aria-label="Różnica porywów, warunki graniczne powyżej" value="12" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">kt</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px dashed #2E3B4C;border-radius:8px;color:#9AA7B6;font-size:12px;box-sizing:border-box">nie dotyczy</div>
+<div style="font-weight:500;font-size:13px">Burza (CAPE)<div style="font-size:11px;color:#9AA7B6">J/kg</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&gt;</span>
+<input type="text" aria-label="CAPE, warunki graniczne powyżej" value="800" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">J/kg</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #4DA3FF;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&gt;</span>
+<input type="text" aria-label="CAPE, nie lecieć powyżej" value="1500" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">J/kg</span>
+<span title="Zmienione względem profilu Standardowy VFR" style="width:6px;height:6px;border-radius:50%;background:#4DA3FF;flex:0 0 6px">
+</span>
+</div>
+<div style="font-weight:500;font-size:13px">Oblodzenie<div style="font-size:11px;color:#9AA7B6">izoterma 0°C</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;background:#0D1218;border:1px solid #2E3B4C;border-radius:8px;padding:0 10px;min-height:44px;box-sizing:border-box">
+<span style="color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">+</span>
+<input type="text" aria-label="Izoterma, warunki graniczne poniżej przelotu plus" value="1000" style="flex:1;min-width:0;width:40px;background:transparent;border:0;color:#E6EDF3;font-size:14px;padding:0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="font-size:12px;color:#9AA7B6">ft</span>
+</div>
+<div style="display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px dashed #2E3B4C;border-radius:8px;color:#9AA7B6;font-size:12px;box-sizing:border-box">≤ +2°C w chmurze/opadzie</div>
+<div style="font-weight:500;font-size:13px">Opad marznący</div>
+<div style="display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px dashed #2E3B4C;border-radius:8px;color:#9AA7B6;font-size:12px;box-sizing:border-box">nie dotyczy</div>
+<div style="display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px dashed #2E3B4C;border-radius:8px;color:#9AA7B6;font-size:12px;box-sizing:border-box">zawsze</div>
+<div style="font-weight:500;font-size:13px">Pora dnia<div style="font-size:11px;color:#9AA7B6">lot po zmroku</div>
+</div>
+<div style="display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px dashed #2E3B4C;border-radius:8px;color:#9AA7B6;font-size:12px;box-sizing:border-box">zawsze (wymaga NVFR)</div>
+<div style="display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px dashed #2E3B4C;border-radius:8px;color:#9AA7B6;font-size:12px;box-sizing:border-box">nie dotyczy</div>
+</div>
+<section aria-labelledby="imp-h" style="border:1px solid #253241;border-radius:12px;background:#0D1218;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+<h3 id="imp-h" style="margin:0;font-size:14px;font-weight:600">Wpływ na bieżący wynik · EPWR → EPJG</h3>
+<span style="font-size:12px;color:#9AA7B6">Przeliczone lokalnie, bez pobierania pogody</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#9AA7B6">Standardowy VFR</span>
+<span style="display:inline-flex;align-items:center;gap:6px;color:#FF6F69;font-weight:600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>Nie lecieć</span>
+<div style="display:flex;gap:3px" aria-hidden="true">
+<span style="flex:1;height:8px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#FF5D57;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#FF5D57;">
+</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">4</span>Można lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(227,167,47,.13);color:#E3A72F;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Warunki graniczne</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,93,87,.13);color:#FF5D57;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Nie lecieć</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#9AA7B6">Moje minima zimowe</span>
+<span style="display:inline-flex;align-items:center;gap:6px;color:#FF6F69;font-weight:600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>Nie lecieć</span>
+<div style="display:flex;gap:3px" aria-hidden="true">
+<span style="flex:1;height:8px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#FF5D57;">
+</span>
+<span style="flex:1;height:8px;border-radius:3px;background:#FF5D57;">
+</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Można lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(227,167,47,.13);color:#E3A72F;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">4</span>Warunki graniczne</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,93,87,.13);color:#FF5D57;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Nie lecieć</span>
+</div>
+</div>
+</div>
+<p style="margin:0;font-size:13px;color:#C9D4E0">Dwa odcinki więcej z warunkami granicznymi: <span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">0–10 km</span> (pułap 1800 ft przy A) i <span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">30–40 km</span> (pułap 1700 ft).</p>
+</section>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 24px;border-top:1px solid #253241">
+<button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box;background:transparent;border-color:transparent;color:#FF8A85;margin-right:auto">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 7h16">
+</path>
+<path d="M9 7V4h6v3">
+</path>
+<path d="M6 7l1 13h10l1-13">
+</path>
+</svg>Usuń profil</button>
+<a href="Wynik.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box">Anuluj</a>
+<a href="Wynik.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;border:0;background:#4DA3FF;color:#06121F;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;box-sizing:border-box;min-height:44px">Zapisz i przelicz</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1800}}">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+
+</body>
+</html>

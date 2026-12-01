@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proces SDD Cursor</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+    <style>
+      /* Layout: one engineering sheet — swimlane lifecycle first, then the task loop, the read boundary, and reference tables. */
+      :root {
+        --bg: #f3f5f4;
+        --surface: #ffffff;
+        --ink: #172126;
+        --muted: #5a676c;
+        --line: #c5cfcf;
+        --dev: #a5570f;
+        --dev-soft: #f7ebdd;
+        --agent: #17706a;
+        --agent-soft: #dcefec;
+        --warn: #b03a2e;
+        --warn-soft: #f7e0dc;
+        --f-display:
+          'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+        --f-body:
+          'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --f-mono:
+          'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #12181b;
+          --surface: #1a2226;
+          --ink: #e2eaea;
+          --muted: #97a5a9;
+          --line: #34424a;
+          --dev: #e39a55;
+          --dev-soft: #3a2a1a;
+          --agent: #5cc2b8;
+          --agent-soft: #163431;
+          --warn: #e57a6e;
+          --warn-soft: #3d2220;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #12181b;
+        --surface: #1a2226;
+        --ink: #e2eaea;
+        --muted: #97a5a9;
+        --line: #34424a;
+        --dev: #e39a55;
+        --dev-soft: #3a2a1a;
+        --agent: #5cc2b8;
+        --agent-soft: #163431;
+        --warn: #e57a6e;
+        --warn-soft: #3d2220;
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--f-body);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding-block: 40px 64px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        display: grid;
+        gap: 44px;
+      }
+      header {
+        display: grid;
+        gap: 10px;
+        max-width: 68ch;
+      }
+      .eyebrow {
+        font-family: var(--f-mono);
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+      h1,
+      h2 {
+        font-family: var(--f-display);
+        font-weight: 600;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 4.4vw, 44px);
+        line-height: 1.08;
+      }
+      h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0;
+      }
+      .lede {
+        color: var(--muted);
+        font-size: 16px;
+      }
+      code,
+      .mono {
+        font-family: var(--f-mono);
+        font-size: 0.92em;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .sw {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        border: 1.5px solid;
+      }
+      .sw.dev {
+        background: var(--dev-soft);
+        border-color: var(--dev);
+      }
+      .sw.st {
+        background: var(--surface);
+        border-color: var(--ink);
+      }
+      .sw.ag {
+        background: var(--agent-soft);
+        border-color: var(--agent);
+      }
+      .sw.wn {
+        background: var(--warn-soft);
+        border-color: var(--warn);
+      }
+
+      section {
+        display: grid;
+        gap: 14px;
+      }
+      /* grid items default to min-width:auto and would widen the page to their content; let wide tables/SVGs scroll inside their own box */
+      .page > *,
+      section > *,
+      figure > * {
+        min-width: 0;
+      }
+      figure {
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .scroll {
+        overflow-x: auto;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .scroll svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .fig-wide svg {
+        min-width: 980px;
+      }
+      .fig-mid svg {
+        min-width: 820px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 13.5px;
+        max-width: 90ch;
+      }
+
+      /* SVG styling — every colour comes from the tokens above */
+      svg text {
+        font-family: var(--f-body);
+        font-size: 12px;
+        fill: var(--ink);
+      }
+      svg .t-mono {
+        font-family: var(--f-mono);
+        font-size: 12px;
+      }
+      svg .t-small {
+        font-size: 11px;
+        fill: var(--muted);
+      }
+      svg .t-lane {
+        font-family: var(--f-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        fill: var(--muted);
+      }
+      svg .t-bold {
+        font-weight: 600;
+      }
+      svg .t-dev {
+        fill: var(--dev);
+      }
+      svg .t-agent {
+        fill: var(--agent);
+      }
+      svg .t-warn {
+        fill: var(--warn);
+      }
+      svg .lane {
+        fill: var(--bg);
+        stroke: none;
+      }
+      svg .lane-dev {
+        fill: var(--dev-soft);
+        opacity: 0.55;
+      }
+      svg .lane-agent {
+        fill: var(--agent-soft);
+        opacity: 0.55;
+      }
+      svg .pill {
+        fill: var(--surface);
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      svg .pill-done {
+        fill: var(--ink);
+        stroke: var(--ink);
+      }
+      svg .t-on-ink {
+        fill: var(--surface);
+        font-weight: 600;
+      }
+      svg .pill-warn {
+        fill: var(--warn-soft);
+        stroke: var(--warn);
+        stroke-width: 1.5;
+      }
+      svg .pill-ghost {
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 1.2;
+        stroke-dasharray: 4 3;
+      }
+      svg .chip {
+        fill: var(--surface);
+        stroke: var(--dev);
+        stroke-width: 1.5;
+      }
+      svg .chip-opt {
+        fill: var(--surface);
+        stroke: var(--dev);
+        stroke-width: 1.5;
+        stroke-dasharray: 5 3;
+      }
+      svg .box-agent {
+        fill: var(--surface);
+        stroke: var(--agent);
+        stroke-width: 1.2;
+      }
+      svg .group {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.2;
+        stroke-dasharray: 6 4;
+      }
+      svg .box {
+        fill: var(--surface);
+        stroke: var(--ink);
+        stroke-width: 1.3;
+      }
+      svg .box-hist {
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 1.2;
+        stroke-dasharray: 2 3;
+      }
+      svg .cursor {
+        fill: var(--agent-soft);
+        stroke: var(--agent);
+        stroke-width: 1.8;
+      }
+      svg .docs {
+        fill: var(--bg);
+        stroke: var(--muted);
+        stroke-width: 1.4;
+        stroke-dasharray: 6 4;
+      }
+      svg .ln {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      svg .ln-dev {
+        fill: none;
+        stroke: var(--dev);
+        stroke-width: 1.5;
+      }
+      svg .ln-dev-opt {
+        fill: none;
+        stroke: var(--dev);
+        stroke-width: 1.5;
+        stroke-dasharray: 5 3;
+      }
+      svg .ln-agent {
+        fill: none;
+        stroke: var(--agent);
+        stroke-width: 1.5;
+      }
+      svg .ln-warn {
+        fill: none;
+        stroke: var(--warn);
+        stroke-width: 1.5;
+      }
+      svg .ln-ghost {
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 1.2;
+        stroke-dasharray: 4 3;
+      }
+      svg .mk-ink {
+        fill: var(--ink);
+      }
+      svg .mk-dev {
+        fill: var(--dev);
+      }
+      svg .mk-agent {
+        fill: var(--agent);
+      }
+      svg .mk-warn {
+        fill: var(--warn);
+      }
+      svg .mk-ghost {
+        fill: var(--muted);
+      }
+
+      /* Reference tables and cards */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      th {
+        font-family: var(--f-mono);
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      td.cmd {
+        white-space: nowrap;
+      }
+      td.cmd code {
+        color: var(--dev);
+        font-weight: 500;
+      }
+      .opt {
+        font-size: 12px;
+        color: var(--muted);
+        display: block;
+      }
+
+      .gates {
+        display: grid;
+        gap: 12px;
+      }
+      .gate {
+        border-left: 3px solid var(--ink);
+        padding: 2px 0 2px 14px;
+        display: grid;
+        gap: 4px;
+      }
+      .gate h3 {
+        margin: 0;
+        font-family: var(--f-mono);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .gate ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .gate li {
+        margin: 2px 0;
+      }
+
+      .rows {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .row-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        display: grid;
+        gap: 4px;
+      }
+      .row-card .k {
+        font-family: var(--f-mono);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .row-card .who {
+        font-size: 12px;
+        font-family: var(--f-mono);
+        letter-spacing: 0.04em;
+      }
+      .who.h {
+        color: var(--dev);
+      }
+      .who.a {
+        color: var(--agent);
+      }
+      .row-card p {
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      @media (max-width: 520px) {
+        .rows {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .files {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px;
+      }
+      .file {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        display: grid;
+        gap: 4px;
+      }
+      .file .n {
+        font-family: var(--f-mono);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .file p {
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .file.optional {
+        border-style: dashed;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="eyebrow">
+          .cursor/spec-driven.md · stan na 2026-10-29
+        </div>
+        <h1>Proces SDD</h1>
+        <p class="lede">
+          Jak specyfikacja przechodzi od opisu do <code>Done</code>: kto wydaje
+          polecenie, jaki status ustawia agent i co robi po drodze.
+        </p>
+        <div class="legend" aria-label="Legenda kolorów">
+          <span><i class="sw dev"></i>developer — polecenia</span>
+          <span><i class="sw st"></i>status w <code>spec.md</code></span>
+          <span><i class="sw ag"></i>agent (Cursor) — praca</span>
+          <span><i class="sw wn"></i>zatrzymanie / powrót</span>
+        </div>
+      </header>
+
+      <section>
+        <h2>Cykl życia specyfikacji</h2>
+        <figure>
+          <div class="scroll fig-wide">
+            <svg
+              viewBox="0 0 1120 496"
+              role="img"
+              aria-label="Statusy specyfikacji od Draft do Done. Developer zaczyna od spec-new i przesuwa spec poleceniami approve, implement, accept i done, opcjonalnie handoff; agent pracuje w każdym statusie — w In progress po zadaniach robi audyt kodu i End check — a problemy wracają do In progress lub Blocked."
+            >
+              <defs>
+                <marker
+                  id="a-ink"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-ink" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+                <marker
+                  id="a-dev"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-dev" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+                <marker
+                  id="a-warn"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-warn" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+                <marker
+                  id="a-ghost"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-ghost" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+              </defs>
+
+              <!-- lanes -->
+              <rect
+                class="lane-dev"
+                x="100"
+                y="8"
+                width="1015"
+                height="116"
+                rx="10"
+              />
+              <rect
+                class="lane-agent"
+                x="100"
+                y="348"
+                width="1015"
+                height="142"
+                rx="10"
+              />
+              <text class="t-lane" x="12" y="62">DEVELOPER</text>
+              <text class="t-lane" x="12" y="222">STATUS</text>
+              <text class="t-lane" x="12" y="238">spec.md</text>
+              <text class="t-lane" x="12" y="414">AGENT</text>
+              <text class="t-lane" x="12" y="430">Cursor</text>
+
+              <!-- developer chips -->
+              <rect
+                class="chip"
+                x="106"
+                y="26"
+                width="128"
+                height="30"
+                rx="15"
+              />
+              <text x="170" y="45" text-anchor="middle" class="t-mono t-dev">
+                spec-new: opis
+              </text>
+              <path class="ln-dev" d="M170 56 V203" marker-end="url(#a-dev)" />
+
+              <rect
+                class="chip"
+                x="285"
+                y="26"
+                width="120"
+                height="30"
+                rx="15"
+              />
+              <text x="345" y="45" text-anchor="middle" class="t-mono t-dev">
+                approve &lt;id&gt;
+              </text>
+              <path class="ln-dev" d="M345 56 V199" marker-end="url(#a-dev)" />
+
+              <rect
+                class="chip"
+                x="462"
+                y="26"
+                width="136"
+                height="30"
+                rx="15"
+              />
+              <text x="530" y="45" text-anchor="middle" class="t-mono t-dev">
+                implement &lt;id&gt;
+              </text>
+              <path class="ln-dev" d="M530 56 V199" marker-end="url(#a-dev)" />
+
+              <rect
+                class="chip"
+                x="792"
+                y="26"
+                width="116"
+                height="30"
+                rx="15"
+              />
+              <text x="850" y="45" text-anchor="middle" class="t-mono t-dev">
+                accept &lt;id&gt;
+              </text>
+              <path class="ln-dev" d="M850 56 V199" marker-end="url(#a-dev)" />
+
+              <rect
+                class="chip-opt"
+                x="866"
+                y="78"
+                width="178"
+                height="30"
+                rx="15"
+              />
+              <text x="955" y="97" text-anchor="middle" class="t-mono t-dev">
+                handoff &lt;id&gt; &lt;szablon&gt;
+              </text>
+              <path
+                class="ln-dev-opt"
+                d="M905 108 V199"
+                marker-end="url(#a-dev)"
+              />
+
+              <rect
+                class="chip"
+                x="1002"
+                y="26"
+                width="100"
+                height="30"
+                rx="15"
+              />
+              <text x="1052" y="45" text-anchor="middle" class="t-mono t-dev">
+                done &lt;id&gt;
+              </text>
+              <path class="ln-dev" d="M1065 56 V199" marker-end="url(#a-dev)" />
+
+              <!-- status row -->
+              <rect
+                class="pill"
+                x="115"
+                y="205"
+                width="110"
+                height="40"
+                rx="20"
+              />
+              <text x="170" y="229" text-anchor="middle" class="t-mono">
+                Draft
+              </text>
+              <rect
+                class="pill"
+                x="285"
+                y="205"
+                width="120"
+                height="40"
+                rx="20"
+              />
+              <text x="345" y="229" text-anchor="middle" class="t-mono">
+                Approved
+              </text>
+              <rect
+                class="pill"
+                x="465"
+                y="205"
+                width="130"
+                height="40"
+                rx="20"
+              />
+              <text x="530" y="229" text-anchor="middle" class="t-mono">
+                In progress
+              </text>
+
+              <rect
+                class="group"
+                x="652"
+                y="166"
+                width="296"
+                height="104"
+                rx="12"
+              />
+              <rect
+                class="pill"
+                x="660"
+                y="201"
+                width="130"
+                height="48"
+                rx="16"
+              />
+              <text x="725" y="221" text-anchor="middle">akceptacja</text>
+              <text x="725" y="238" text-anchor="middle" class="t-small">
+                manual · DESIGN
+              </text>
+              <rect
+                class="pill"
+                x="810"
+                y="201"
+                width="130"
+                height="48"
+                rx="16"
+              />
+              <text x="875" y="221" text-anchor="middle">testy</text>
+              <text x="875" y="238" text-anchor="middle" class="t-small">
+                auto · GATE
+              </text>
+              <text x="800" y="263" text-anchor="middle" class="t-mono t-small">
+                Verification
+              </text>
+
+              <rect
+                class="pill-done"
+                x="990"
+                y="205"
+                width="100"
+                height="40"
+                rx="20"
+              />
+              <text
+                x="1040"
+                y="229"
+                text-anchor="middle"
+                class="t-mono t-on-ink"
+              >
+                Done
+              </text>
+
+              <path class="ln" d="M225 225 H283" marker-end="url(#a-ink)" />
+              <path class="ln" d="M405 225 H463" marker-end="url(#a-ink)" />
+              <path class="ln" d="M595 225 H658" marker-end="url(#a-ink)" />
+              <path class="ln" d="M790 225 H808" marker-end="url(#a-ink)" />
+              <path class="ln" d="M940 225 H988" marker-end="url(#a-ink)" />
+
+              <!-- back paths -->
+              <path
+                class="ln-warn"
+                d="M725 201 V150 H575 V203"
+                marker-end="url(#a-warn)"
+              />
+              <text x="650" y="143" text-anchor="middle" class="t-warn">
+                problem → poprawki
+              </text>
+
+              <rect
+                class="pill-warn"
+                x="470"
+                y="286"
+                width="120"
+                height="34"
+                rx="17"
+              />
+              <text x="530" y="307" text-anchor="middle" class="t-mono t-warn">
+                Blocked
+              </text>
+              <path
+                class="ln-warn"
+                d="M510 245 V284"
+                marker-end="url(#a-warn)"
+              />
+              <path class="ln" d="M550 286 V247" marker-end="url(#a-ink)" />
+              <text x="503" y="270" text-anchor="end" class="t-small t-warn">
+                stop
+              </text>
+              <text x="557" y="270" class="t-small">rozwiązane</text>
+
+              <rect
+                class="pill-ghost"
+                x="200"
+                y="286"
+                width="116"
+                height="34"
+                rx="17"
+              />
+              <text x="258" y="307" text-anchor="middle" class="t-mono t-small">
+                Abandoned
+              </text>
+              <path
+                class="ln-ghost"
+                d="M188 245 L232 284"
+                marker-end="url(#a-ghost)"
+              />
+              <path
+                class="ln-ghost"
+                d="M326 245 L286 284"
+                marker-end="url(#a-ghost)"
+              />
+
+              <!-- agent lane -->
+              <rect
+                class="box-agent"
+                x="110"
+                y="360"
+                width="135"
+                height="122"
+                rx="8"
+              />
+              <text x="120" y="381" class="t-mono t-agent">spec-new</text>
+              <text x="120" y="399">duplikaty: aktywne</text>
+              <text x="120" y="417">spec-audit plan</text>
+              <text x="120" y="435">→ P# / Q#</text>
+
+              <rect
+                class="box-agent"
+                x="255"
+                y="360"
+                width="175"
+                height="122"
+                rx="8"
+              />
+              <text x="265" y="381" class="t-agent t-bold">przy approve</text>
+              <text x="265" y="399">audit plan ponownie</text>
+              <text x="265" y="417">nowe ustalenie → odmowa</text>
+              <text x="265" y="435">kryteria wejścia OK</text>
+
+              <rect
+                class="box-agent"
+                x="440"
+                y="360"
+                width="200"
+                height="122"
+                rx="8"
+              />
+              <text x="450" y="381">In progress jako 1. akcja</text>
+              <text x="450" y="399">T0 preflight</text>
+              <text x="450" y="417">zadanie → Task check</text>
+              <text x="450" y="435" class="t-mono">spec-audit code</text>
+              <text x="450" y="453">End check: typy, testy</text>
+              <text x="450" y="471" class="t-warn">konflikt → Blocked</text>
+
+              <rect
+                class="box-agent"
+                x="652"
+                y="360"
+                width="143"
+                height="122"
+                rx="8"
+              />
+              <text x="662" y="381">prośba o akceptację</text>
+              <text x="662" y="399">jak sprawdzić AC</text>
+              <text x="662" y="417">+ wiersz DESIGN</text>
+
+              <rect
+                class="box-agent"
+                x="805"
+                y="360"
+                width="143"
+                height="122"
+                rx="8"
+              />
+              <text x="815" y="381">testy dla AC auto</text>
+              <text x="815" y="399">dowód: --reporter</text>
+              <text x="815" y="417">full gate → GATE</text>
+              <text x="815" y="435" class="t-dev">pyta o handoff</text>
+
+              <rect
+                class="box-agent"
+                x="958"
+                y="360"
+                width="147"
+                height="122"
+                rx="8"
+              />
+              <text x="968" y="381" class="t-mono">TN → dropped,</text>
+              <text x="968" y="399">gdy bez handoffu</text>
+              <text x="968" y="417">spec niezmienny</text>
+            </svg>
+          </div>
+          <figcaption>
+            Status zmienia się tylko w dwóch miejscach: developer wydaje
+            polecenie (pomarańczowe strzałki) albo agent spełnia kryterium
+            wejścia (wszystkie zadania gotowe, audyt kodu rozwiązany, End check
+            czysty → <code>Verification</code>). Testy jednostkowe powstają
+            dopiero po <code>accept &lt;id&gt;</code>. Handoff do testów jest
+            opcjonalny — przed <code>done</code> agent pyta, czy go przygotować.
+            <code>Abandoned</code> ustawia wyłącznie użytkownik.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Pętla jednego zadania</h2>
+        <figure>
+          <div class="scroll fig-mid">
+            <svg
+              viewBox="0 0 940 228"
+              role="img"
+              aria-label="Zadanie przechodzi z todo przez in progress i implementację wycinka do Task check; czysty wynik daje done, błąd wraca do poprawki, dwa razy ten sam błąd albo wzorzec spoza ADR daje blocked."
+            >
+              <defs>
+                <marker
+                  id="b-ink"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-ink" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+                <marker
+                  id="b-agent"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-agent" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+                <marker
+                  id="b-warn"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-warn" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+              </defs>
+
+              <rect class="pill" x="20" y="96" width="80" height="34" rx="17" />
+              <text x="60" y="117" text-anchor="middle" class="t-mono">
+                todo
+              </text>
+              <rect
+                class="pill"
+                x="130"
+                y="96"
+                width="120"
+                height="34"
+                rx="17"
+              />
+              <text x="190" y="117" text-anchor="middle" class="t-mono">
+                in progress
+              </text>
+
+              <rect class="box" x="290" y="84" width="200" height="58" rx="8" />
+              <text x="390" y="108" text-anchor="middle" class="t-bold">
+                wycinek pionowy
+              </text>
+              <text x="390" y="127" text-anchor="middle" class="t-small">
+                ADR + Area rules + design.md
+              </text>
+
+              <rect class="box" x="540" y="84" width="200" height="58" rx="8" />
+              <text x="640" y="108" text-anchor="middle" class="t-bold">
+                Task check
+              </text>
+              <text x="640" y="127" text-anchor="middle" class="t-small">
+                lint · format
+              </text>
+
+              <rect
+                class="pill-done"
+                x="800"
+                y="96"
+                width="100"
+                height="34"
+                rx="17"
+              />
+              <text
+                x="850"
+                y="117"
+                text-anchor="middle"
+                class="t-mono t-on-ink"
+              >
+                done
+              </text>
+
+              <path class="ln" d="M100 113 H128" marker-end="url(#b-ink)" />
+              <path class="ln" d="M250 113 H288" marker-end="url(#b-ink)" />
+              <path class="ln" d="M490 113 H538" marker-end="url(#b-ink)" />
+              <path
+                class="ln-agent"
+                d="M740 113 H798"
+                marker-end="url(#b-agent)"
+              />
+              <text
+                x="770"
+                y="104"
+                text-anchor="middle"
+                class="t-small t-agent"
+              >
+                czysto
+              </text>
+
+              <path
+                class="ln-warn"
+                d="M600 142 V180 H400 V144"
+                marker-end="url(#b-warn)"
+              />
+              <text x="500" y="198" text-anchor="middle" class="t-small t-warn">
+                błąd → popraw i sprawdź ponownie
+              </text>
+
+              <rect
+                class="pill-warn"
+                x="800"
+                y="176"
+                width="110"
+                height="32"
+                rx="16"
+              />
+              <text x="855" y="196" text-anchor="middle" class="t-mono t-warn">
+                blocked
+              </text>
+              <path
+                class="ln-warn"
+                d="M690 142 V192 H798"
+                marker-end="url(#b-warn)"
+              />
+              <text x="745" y="185" text-anchor="middle" class="t-small t-warn">
+                2× ten sam błąd
+              </text>
+
+              <rect
+                class="pill-warn"
+                x="560"
+                y="14"
+                width="200"
+                height="32"
+                rx="16"
+              />
+              <text x="660" y="34" text-anchor="middle" class="t-mono t-warn">
+                blocked · ADR proposed
+              </text>
+              <path
+                class="ln-warn"
+                d="M400 84 V30 H558"
+                marker-end="url(#b-warn)"
+              />
+              <text x="410" y="66" class="t-small t-warn">
+                wzorzec sprzeczny z ADR lub nowy
+              </text>
+            </svg>
+          </div>
+          <figcaption>
+            Jedno zadanie to jeden pionowy wycinek (komponent +
+            <code>.models.ts</code> + klucze i18n + story +
+            <code>index.ts</code>), bez testów. Task check po zadaniu to tylko
+            lint i format na plikach tego zadania. Typy (<code>tsc -b</code> nie
+            da się zawęzić do plików) i istniejące testy powiązane ze
+            zmienionymi plikami sprawdza raz End check — po audycie kodu, przed
+            <code>Verification</code>. Nowe testy jednostkowe powstają dopiero w
+            kroku Tests, po <code>accept &lt;id&gt;</code>. Najwyżej jedno
+            zadanie <code>in progress</code>; <code>blocked</code> zadania
+            oznacza <code>Blocked</code> całego specu.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Sprawdzenia — kiedy i na czym</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sprawdzenie</th>
+                <th>Kiedy</th>
+                <th>Zakres</th>
+                <th>Co uruchamia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cmd"><code>Task check</code></td>
+                <td>po każdym zadaniu, także naprawczym i <code>TT</code></td>
+                <td>pliki zadania</td>
+                <td>
+                  <code>npm run lint:files</code> ·
+                  <code>npm run format:files</code>
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>End check</code></td>
+                <td>
+                  raz: po audycie <code>code</code>, przed
+                  <code>Verification</code>; ponownie po poprawkach z akceptacji
+                </td>
+                <td>pliki zmienione na gałęzi</td>
+                <td>
+                  <code>npm run typecheck</code> · <code>vitest related</code> ·
+                  test portable stories (gdy zmieniono story)
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>Tests</code></td>
+                <td>po <code>accept &lt;id&gt;</code></td>
+                <td>nowe pliki testów</td>
+                <td>
+                  <code>vitest run --reporter=verbose</code> → dowód wierszy
+                  <code>auto</code>
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>Full gate</code></td>
+                <td>koniec kroku Tests (agent)</td>
+                <td>cały projekt</td>
+                <td>
+                  typecheck · test · lint · format:check · build →
+                  <code>GATE</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Co czyta Cursor</h2>
+        <figure>
+          <div class="scroll fig-mid">
+            <svg
+              viewBox="0 0 900 326"
+              role="img"
+              aria-label="Cursor czyta w kolejności priorytetu: zaakceptowane ADR-y, pliki .cursor, aktywny spec, historię czatu. Katalog docs jest poza zakresem, z wyjątkiem pliku wskazanego przez developera do bieżącego zadania."
+            >
+              <defs>
+                <marker
+                  id="c-ink"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-ink" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+                <marker
+                  id="c-dev"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="mk-dev" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+              </defs>
+
+              <rect class="box" x="20" y="20" width="350" height="50" rx="8" />
+              <text x="36" y="41" class="t-bold">1 Zaakceptowane ADR-y</text>
+              <text x="36" y="59" class="t-small t-mono">
+                adr/ · indeks adr/README.md
+              </text>
+
+              <rect class="box" x="20" y="82" width="350" height="50" rx="8" />
+              <text x="36" y="103" class="t-bold">
+                2 .cursor/guidelines.md + spec-driven.md
+              </text>
+              <text x="36" y="121" class="t-small">
+                w tym Area rules i Components — defaults
+              </text>
+
+              <rect class="box" x="20" y="144" width="350" height="50" rx="8" />
+              <text x="36" y="165" class="t-bold">3 Aktywny spec</text>
+              <text x="36" y="183" class="t-small t-mono">
+                spec.md · tasks.md · design.md
+              </text>
+
+              <rect class="box" x="20" y="206" width="350" height="50" rx="8" />
+              <text x="36" y="236" class="t-bold">4 Historia czatu</text>
+
+              <rect
+                class="box-hist"
+                x="20"
+                y="274"
+                width="350"
+                height="36"
+                rx="8"
+              />
+              <text x="36" y="297" class="t-small">
+                specy Done / Abandoned — tylko historia
+              </text>
+
+              <path
+                class="ln"
+                d="M370 45 H392 M370 107 H392 M370 169 H392 M370 231 H392 M392 45 V231"
+              />
+              <path class="ln" d="M392 150 H438" marker-end="url(#c-ink)" />
+              <text x="415" y="142" text-anchor="middle" class="t-small">
+                czyta
+              </text>
+
+              <rect
+                class="cursor"
+                x="440"
+                y="120"
+                width="120"
+                height="60"
+                rx="30"
+              />
+              <text x="500" y="155" text-anchor="middle" class="t-bold t-agent">
+                Cursor
+              </text>
+
+              <rect
+                class="docs"
+                x="720"
+                y="104"
+                width="160"
+                height="92"
+                rx="10"
+              />
+              <text x="800" y="138" text-anchor="middle" class="t-mono t-bold">
+                docs/
+              </text>
+              <text x="800" y="158" text-anchor="middle" class="t-small">
+                dla developerów
+              </text>
+              <text x="800" y="175" text-anchor="middle" class="t-small">
+                handoffy, wytyczne
+              </text>
+
+              <path class="ln-warn" d="M718 134 H562" />
+              <path class="ln-warn" d="M634 126 L650 142 M650 126 L634 142" />
+              <text x="640" y="120" text-anchor="middle" class="t-small t-warn">
+                domyślnie: nie czyta
+              </text>
+
+              <path
+                class="ln-dev-opt"
+                d="M718 166 H564"
+                marker-end="url(#c-dev)"
+              />
+              <text x="640" y="186" text-anchor="middle" class="t-small t-dev">
+                plik wskazany przez dev
+              </text>
+              <text x="640" y="201" text-anchor="middle" class="t-small t-dev">
+                tylko do tego zadania
+              </text>
+            </svg>
+          </div>
+          <figcaption>
+            Przy konflikcie wygrywa źródło wyżej. <code>docs/</code> nie jest
+            źródłem prawdy dla agenta: nie listuje go, nie czyta i nie edytuje.
+            Wyjątek to konkretny plik wskazany przez developera do bieżącego
+            zadania, np. szablon handoffu — nawet wtedy zaakceptowany ADR
+            wygrywa. Ścieżki <code>docs/</code> w ADR-ach i w specach sprzed
+            2026-10-23 to tylko historia.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="two">
+        <div style="display: grid; gap: 14px; min-width: 0">
+          <h2>Polecenia developera</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Polecenie</th>
+                  <th>Kiedy</th>
+                  <th>Efekt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cmd">
+                    <code>spec-new: &lt;opis&gt;</code
+                    ><span class="opt">też /spec-new</span>
+                  </td>
+                  <td>start</td>
+                  <td>
+                    <code>spec-new</code> → <code>Draft</code>, pytania
+                    <code>P#</code>/<code>Q#</code>, audyt plan
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cmd"><code>approve &lt;id&gt;</code></td>
+                  <td>wszystkie <code>P#</code>/<code>Q#</code> rozwiązane</td>
+                  <td>
+                    audyt plan ponownie; bez nowych ustaleń →
+                    <code>Approved</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cmd"><code>implement &lt;id&gt;</code></td>
+                  <td>spec <code>Approved</code></td>
+                  <td>
+                    <code>In progress</code>, zadania po kolei z Task check; na
+                    końcu audyt kodu i End check
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cmd"><code>accept &lt;id&gt;</code></td>
+                  <td>rozwiązanie sprawdzone</td>
+                  <td>
+                    wiersze <code>manual</code>/<code>DESIGN</code> =
+                    <code>pass</code>; agent pisze testy
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cmd">
+                    <code>handoff &lt;id&gt; &lt;szablon&gt;</code
+                    ><span class="opt">opcjonalnie</span>
+                  </td>
+                  <td>testy i <code>GATE</code> = <code>pass</code></td>
+                  <td>
+                    <code>to-tests-handoff.md</code> wg wskazanego szablonu,
+                    <code>TN</code> = <code>done</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cmd"><code>done &lt;id&gt;</code></td>
+                  <td>wszystkie wiersze <code>pass</code></td>
+                  <td>
+                    <code>TN</code> → <code>dropped</code>, jeśli bez handoffu;
+                    <code>Done</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cmd"><code>audit &lt;id&gt;</code></td>
+                  <td><code>Draft</code> lub koniec implementacji</td>
+                  <td>audyt plan albo code na żądanie</td>
+                </tr>
+                <tr>
+                  <td class="cmd"><code>spec status [&lt;id&gt;]</code></td>
+                  <td>kiedykolwiek</td>
+                  <td>
+                    stan <b>bieżącego</b> specu (id albo klucz JIRA zadania) i
+                    jego ADR-ów <code>proposed</code>, tylko odczyt
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gate">
+            <h3>Odpowiedź na ustalenia</h3>
+            <ul>
+              <li>
+                na każde <code>A#</code>, <code>P#</code>, <code>Q#</code> i ADR
+                <code>proposed</code> odpowiadasz wprost: akceptuję / zmieniam
+                na … / odrzucam, bo …
+              </li>
+              <li>samo „ok” nie zamyka ustalenia</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: 14px; min-width: 0">
+          <h2>Bramki statusów</h2>
+          <div class="gates">
+            <div class="gate">
+              <h3>→ Approved</h3>
+              <ul>
+                <li>
+                  audyt plan bez nowych ustaleń, każde
+                  <code>A#</code> rozwiązane
+                </li>
+                <li>
+                  wszystkie <code>P#</code>/<code>Q#</code> rozwiązane, brak
+                  oczekującego ADR <code>proposed</code>
+                </li>
+                <li>
+                  każde <code>R#</code> ma AC i zadanie; UI:
+                  <code>design.md</code> bez otwartych <code>MISSING</code>
+                </li>
+              </ul>
+            </div>
+            <div class="gate">
+              <h3>→ Verification</h3>
+              <ul>
+                <li>
+                  wszystkie zadania implementacyjne
+                  <code>done</code>/<code>dropped</code>, każde z czystym Task
+                  check
+                </li>
+                <li>
+                  audyt code rozwiązany, brak oczekującego ADR
+                  <code>proposed</code>
+                </li>
+                <li>
+                  End check czysty: typy i istniejące testy powiązane ze
+                  zmianami
+                </li>
+              </ul>
+            </div>
+            <div class="gate">
+              <h3>→ Done</h3>
+              <ul>
+                <li>każdy wiersz Verification = <code>pass</code></li>
+                <li>
+                  <code>TT</code> = <code>done</code>; <code>TN</code> =
+                  <code>done</code> lub <code>dropped</code>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Kto zalicza wiersze Verification</h2>
+        <div class="rows">
+          <div class="row-card">
+            <span class="k">manual</span
+            ><span class="who h">CZŁOWIEK · PRZY AKCEPTACJI</span>
+            <p>
+              Scenariusz z <code>spec.md</code>, sprawdzany przed
+              <code>accept &lt;id&gt;</code>.
+            </p>
+          </div>
+          <div class="row-card">
+            <span class="k">DESIGN</span
+            ><span class="who h">CZŁOWIEK · PRZY AKCEPTACJI</span>
+            <p>
+              Storybook / aplikacja vs ramki <code>F#</code> z
+              <code>design.md</code>, sm i xl.
+            </p>
+          </div>
+          <div class="row-card">
+            <span class="k">auto</span
+            ><span class="who a">AGENT · KROK TESTS</span>
+            <p>
+              Linia zaliczonego testu z <code>--reporter=verbose</code>; test
+              sprawdza obserwowalny efekt (URL, tekst, request).
+            </p>
+          </div>
+          <div class="row-card">
+            <span class="k">GATE</span
+            ><span class="who a">AGENT · KROK TESTS</span>
+            <p>Pełna bramka: typecheck, testy, lint, format, build.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Folder specyfikacji</h2>
+        <div class="files">
+          <div class="file">
+            <span class="n">spec.md</span>
+            <p>
+              Co i dlaczego: <code>R#</code>, <code>AC#</code>, <code>P#</code>,
+              <code>Q#</code>. Zamrożony od <code>Approved</code>; zmiany tylko
+              przez kontrolę zmian z Changelog.
+            </p>
+          </div>
+          <div class="file">
+            <span class="n">tasks.md</span>
+            <p>
+              Zadania <code>T0…TN</code> i tabela Verification — jedyne miejsce
+              statusów postępu.
+            </p>
+          </div>
+          <div class="file">
+            <span class="n">design.md</span>
+            <p>
+              Tylko UI: ramki <code>F#</code> i mapowanie tokenów. Zamrożony
+              razem ze specem.
+            </p>
+          </div>
+          <div class="file">
+            <span class="n">audit.md</span>
+            <p>
+              Archiwum <code>spec-audit</code> (plan i code). Nigdy nie jest
+              wejściem do implementacji.
+            </p>
+          </div>
+          <div class="file optional">
+            <span class="n">to-tests-handoff.md</span>
+            <p>Tylko na polecenie developera, wg szablonu, który wskaże.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skrypty i hooki — <code>scripts/</code>, <code>.husky/</code></h2>
+        <p class="lede">
+          Katalogi w głównym folderze repo. Skrypty uruchamia się zwykłym
+          <code>node</code> z katalogu głównego, bez zależności, tak samo w bash
+          i PowerShell. Cursor wywołuje je sam; developer może też ręcznie.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plik</th>
+                <th>Wywołanie</th>
+                <th>Kto i kiedy</th>
+                <th>Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cmd"><code>scripts/sdd.mjs</code></td>
+                <td>
+                  <code>node scripts/sdd.mjs &lt;komenda&gt;</code> —
+                  <code>list</code>, <code>fields</code>, <code>items</code>,
+                  <code>table</code>, <code>trace</code>, <code>find</code>,
+                  <code>adrs</code>, <code>changed</code>, <code>lint</code>,
+                  <code>new</code>, <code>add</code>, <code>set-field</code>,
+                  <code>set-cell</code>
+                </td>
+                <td>agent we wszystkich skillach; developer też może</td>
+                <td>
+                  fakty z plików speców i ADR-ów albo jedna nazwana zmiana (nowy
+                  spec, plik z szablonu, pole front matter, komórka tabeli); o
+                  przebiegu decydują skille; opis: <code>--help</code>,
+                  <code>.cursor/sdd-tools.md</code>
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>package.json</code> → skrypty</td>
+                <td>
+                  <code
+                    >npm run
+                    lint:files|format:files|format:files:fix|test:related|test:files|typecheck|gate
+                    -- &lt;pliki&gt;</code
+                  >
+                </td>
+                <td>agent: Task check, End check, Tests, full gate</td>
+                <td>
+                  sprawdzenia z <code>spec-driven.md</code> §6, zawsze w tej
+                  postaci (bez <code>npx</code>, bez łączenia komend)
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>scripts/lib-lookup.mjs</code></td>
+                <td>
+                  <code
+                    >node scripts/lib-lookup.mjs &lt;package&gt; &lt;symbol&gt;
+                    [&lt;symbol&gt; …] [--max &lt;n&gt;]</code
+                  >
+                </td>
+                <td>agent, <code>spec-audit</code> (fakty o bibliotekach)</td>
+                <td>
+                  zainstalowana wersja paczki + deklaracja, JSDoc i sygnatura
+                  symbolu z jej typów (lub <code>@types</code>)
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>.husky/commit-msg</code></td>
+                <td>automatycznie przy <code>git commit</code></td>
+                <td>każdy commit</td>
+                <td>
+                  wymusza temat <code>jira#NBOR-123; opis</code> (poza merge)
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>.husky/pre-commit</code></td>
+                <td>automatycznie przy <code>git commit</code></td>
+                <td>każdy commit</td>
+                <td><code>lint-staged</code> na plikach w stage</td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>.husky/pre-push</code></td>
+                <td>automatycznie przy <code>git push</code></td>
+                <td>każdy push</td>
+                <td>
+                  lint, powiązane testy i typecheck dla plików z wypychanych
+                  commitów
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lede">
+          WebStorm: żeby Cursor nie pytał o zgodę przy każdym wywołaniu, dodaj
+          dwie reguły w Settings → Tools → Cursor → Action Allowlist (wzorce w
+          <code>docs/2026-10-27-sdd-tools.md</code>). Opis procesu słowami:
+          <code>docs/guidelines/cursor-harness-guideline.md</code>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Gdzie są zdefiniowane polecenia</h2>
+        <p class="lede">
+          Polecenia developera to nie pliki ani skrypty — to frazy wpisywane w
+          czacie Cursora. Agent rozpoznaje je z
+          <code>.cursor/guidelines.md</code> → „Spec Driven Development” i
+          wykonuje według skilla.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Polecenie w czacie</th>
+                <th>Skill (plik z procedurą)</th>
+                <th>Używane skrypty</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cmd">
+                  <code>spec-new: &lt;opis&gt;</code>, <code>/spec-new</code>,
+                  <code>approve &lt;id&gt;</code>
+                </td>
+                <td><code>.cursor/skills/spec-new/SKILL.md</code></td>
+                <td>
+                  <code>sdd list --active</code>, <code>sdd new</code>,
+                  <code>sdd lint</code>, <code>sdd trace</code>,
+                  <code>sdd set-field</code>
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd">
+                  <code>implement</code>, <code>accept</code>,
+                  <code>handoff</code>, <code>done &lt;id&gt;</code>
+                </td>
+                <td><code>.cursor/skills/spec-implement/SKILL.md</code></td>
+                <td>
+                  <code>sdd set-field</code>, <code>set-cell</code>,
+                  <code>table</code>, <code>find</code>, <code>adrs</code>;
+                  sprawdzenia <code>npm run …</code> z
+                  <code>spec-driven.md</code> §6
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd">
+                  <code>audit &lt;id&gt;</code> (oraz automatycznie)
+                </td>
+                <td><code>.cursor/skills/spec-audit/SKILL.md</code></td>
+                <td>
+                  <code>lib-lookup.mjs</code>,
+                  <code>sdd add &lt;id&gt; audit</code>,
+                  <code>table … findings</code>,
+                  <code>set-field … last_run</code>
+                </td>
+              </tr>
+              <tr>
+                <td class="cmd"><code>spec status</code></td>
+                <td><code>.cursor/skills/spec-status/SKILL.md</code></td>
+                <td>
+                  <code>sdd list</code>, <code>fields</code>,
+                  <code>items</code>, <code>table</code>, <code>find</code>,
+                  <code>adrs</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lede">
+          Procedura wspólna dla wszystkich skilli:
+          <code>.cursor/spec-driven.md</code>; statusy i niezmienniki:
+          <code>.cursor/guidelines.md</code> → Status tables; szablony plików
+          specyfikacji: <code>.cursor/specs/_template/</code>.
+        </p>
+      </section>
+
+      <footer>
+        Źródła: <code>.cursor/spec-driven.md</code>,
+        <code>.cursor/guidelines.md</code> → Status tables, skille
+        <code>spec-new</code>, <code>spec-implement</code>,
+        <code>spec-audit</code>, <code>spec-status</code>; narzędzia
+        <code>scripts/sdd.mjs</code> (<code>.cursor/sdd-tools.md</code>),
+        <code>scripts/lib-lookup.mjs</code>; hooki <code>.husky/</code>.
+      </footer>
+    </div>
+  </body>
+</html>

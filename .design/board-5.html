@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HeliRoute · Stany i komponenty</title>
+<script src="44fb494c-7d03-40bb-93e7-36b31c774536">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0E13}
+a{color:#6CB4FF}a:hover{color:#A6D2FF}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1320px;box-sizing:border-box;padding:48px;background:#0A0E13;color:#E6EDF3;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:40px;height:40px;border-radius:10px;background:rgba(77,163,255,.14);color:#4DA3FF;display:grid;place-items:center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 5h18">
+</path>
+<path d="M12 5v3">
+</path>
+<path d="M5 12.5A5.5 4.5 0 0 1 15.5 11H17v3.5a2.5 2.5 0 0 1-2.5 2.5H8a3 3 0 0 1-3-3z">
+</path>
+<path d="M17 12h4.5">
+</path>
+<path d="M21.5 10v4">
+</path>
+<path d="M7 20.5h10">
+</path>
+<path d="M9 17v3.5M14 17v3.5">
+</path>
+</svg>
+</span>
+<div>
+<div style="font-size:26px;font-weight:700">Stany i komponenty</div>
+<div style="font-size:13px;color:#9AA7B6">HeliRoute · tryb ciemny „kokpitowy”, IBM Plex Sans + Plex Mono</div>
+</div>
+</div>
+<section style="display:flex;flex-direction:column;gap:16px">
+<div>
+<h2 style="margin:0;font-size:20px;font-weight:600">VerdictCard</h2>
+<span style="font-size:13px;color:#9AA7B6">Trzy warianty werdyktu i wynik z niepełnymi danymi (stany 5 i 6).</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#9AA7B6">Wynik: Można lecieć</span>
+<section style="flex:1;border:1px solid rgba(63,185,80,.45);background:rgba(63,185,80,.06);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="flex:0 0 44px;height:44px;border-radius:11px;background:rgba(63,185,80,.13);color:#3FB950;display:grid;place-items:center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+</span>
+<span style="font-size:24px;font-weight:700;color:#56D364;line-height:1.1">Można lecieć</span>
+</div>
+
+<p style="margin:0;font-size:13px;color:#C9D4E0">Wszystkie 8 odcinków w normie dla profilu Standardowy VFR. Najniższy pułap 2200 ft na 30 km.</p>
+<div style="display:flex;gap:3px" aria-hidden="true">
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">8</span>Można lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(227,167,47,.13);color:#E3A72F;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">0</span>Warunki graniczne</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,93,87,.13);color:#FF5D57;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">0</span>Nie lecieć</span>
+</div>
+</section>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#9AA7B6">Wynik: Warunki graniczne</span>
+<section style="flex:1;border:1px solid rgba(227,167,47,.5);background:rgba(227,167,47,.06);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="flex:0 0 44px;height:44px;border-radius:11px;background:rgba(227,167,47,.13);color:#E3A72F;display:grid;place-items:center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="font-size:24px;font-weight:700;color:#F0B847;line-height:1.1">Warunki graniczne</span>
+</div>
+
+<p style="margin:0;font-size:13px;color:#C9D4E0">Porywy <span style="font-family:'IBM Plex Mono',monospace">32 kt</span> na 30–40 km (ETA 14:12), próg 30 kt. Decyzja należy do pilota.</p>
+<div style="display:flex;gap:3px" aria-hidden="true">
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">6</span>Można lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(227,167,47,.13);color:#E3A72F;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Warunki graniczne</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,93,87,.13);color:#FF5D57;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">0</span>Nie lecieć</span>
+</div>
+</section>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#9AA7B6">Wynik: Nie lecieć</span>
+<section style="flex:1;border:1px solid rgba(255,93,87,.45);background:rgba(255,93,87,.06);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="flex:0 0 44px;height:44px;border-radius:11px;background:rgba(255,93,87,.13);color:#FF5D57;display:grid;place-items:center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>
+<span style="font-size:24px;font-weight:700;color:#FF6F69;line-height:1.1">Nie lecieć</span>
+</div>
+
+<p style="margin:0;font-size:13px;color:#C9D4E0">Burza (kod WMO 95) na 50 km, ETA 15:12. CAPE 2400 J/kg.</p>
+<div style="display:flex;gap:3px" aria-hidden="true">
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#FF5D57;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#FF5D57;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">5</span>Można lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(227,167,47,.13);color:#E3A72F;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">1</span>Warunki graniczne</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,93,87,.13);color:#FF5D57;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Nie lecieć</span>
+</div>
+</section>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#9AA7B6">Wynik z niepełnymi danymi</span>
+<section style="flex:1;border:1px solid rgba(227,167,47,.5);background:rgba(227,167,47,.06);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="flex:0 0 44px;height:44px;border-radius:11px;background:rgba(227,167,47,.13);color:#E3A72F;display:grid;place-items:center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="font-size:24px;font-weight:700;color:#F0B847;line-height:1.1">Warunki graniczne</span>
+</div>
+<span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;background:rgba(139,152,168,.15);color:#C9D4E0;font-size:12px">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.2.9-1.2 1.7v.6">
+</path>
+<path d="M12 17.3v.1">
+</path>
+</svg>Niepełne dane</span>
+<p style="margin:0;font-size:13px;color:#C9D4E0">Brak prognozy dla punktów 40 i 50 km. Reszta trasy w normie, więc werdykt nie może być lepszy niż graniczny.</p>
+<div style="display:flex;gap:3px" aria-hidden="true">
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:transparent;border:1px dashed #8B98A8;box-sizing:border-box">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:transparent;border:1px dashed #8B98A8;box-sizing:border-box">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">6</span>Można lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(139,152,168,.15);color:#B4C0CD;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.2.9-1.2 1.7v.6">
+</path>
+<path d="M12 17.3v.1">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Brak danych</span>
+</div>
+</section>
+</div>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:16px">
+<div>
+<h2 style="margin:0;font-size:20px;font-weight:600">Stany planera</h2>
+<span style="font-size:13px;color:#9AA7B6">Pusty, walidacja, ładowanie i błąd źródła danych (stany 1, 3, 4 i 7).</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch">
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#9AA7B6">Stan 1 · Pusty</span>
+<div style="flex:1;min-height:340px;border:1px solid #253241;border-radius:14px;background:#111821;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative">
+<div style="position:absolute;top:0;left:0;right:0;bottom:0;background:#0D131A">
+<svg viewBox="300 150 520 420" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block" aria-hidden="true">
+<rect x="0" y="0" width="1000" height="793" fill="#0D131A">
+</rect>
+<g fill="#121C26" stroke="#1C2936" stroke-width="1">
+<path d="M0 600C50 585 110 598 170 584C220 572 268 588 302 622C322 660 330 720 336 793H0Z">
+</path>
+<path d="M0 470C30 478 58 506 76 540C88 566 70 590 40 596L0 600Z">
+</path>
+<path d="M232 515C255 488 300 490 322 516C338 542 324 578 292 586C262 590 238 562 232 515Z">
+</path>
+<path d="M222 335C270 300 362 306 404 348C426 380 388 414 332 410C280 406 236 384 222 335Z">
+</path>
+<path d="M418 558C470 536 546 542 604 578C646 610 648 684 604 724C544 764 470 746 430 704C398 664 398 590 418 558Z">
+</path>
+<path d="M712 482C728 468 752 472 762 490C768 508 750 520 730 517C712 512 706 496 712 482Z">
+</path>
+</g>
+<g fill="#162330">
+<path d="M40 650C100 630 180 630 250 650C285 680 295 730 300 793H20Z">
+</path>
+<path d="M262 526C280 510 302 514 310 530C314 548 300 566 282 566C266 562 258 546 262 526Z">
+</path>
+<path d="M262 350C300 330 350 336 376 360C384 380 360 394 330 392C296 390 270 376 262 350Z">
+</path>
+<path d="M460 600C500 586 556 596 586 620C606 650 596 690 566 706C524 720 476 706 456 676C440 650 444 616 460 600Z">
+</path>
+</g>
+<g fill="#17212C">
+<ellipse cx="932" cy="268" rx="62" ry="40">
+</ellipse>
+<ellipse cx="418" cy="176" rx="26" ry="18">
+</ellipse>
+<ellipse cx="488" cy="590" rx="24" ry="18">
+</ellipse>
+<ellipse cx="160" cy="462" rx="24" ry="16">
+</ellipse>
+</g>
+<g fill="none" stroke="#18222D" stroke-width="1" stroke-dasharray="2 5">
+<path d="M29 0V793M323.5 0V793M617.6 0V793M911.8 0V793M0 140H1000M0 373.2H1000M0 606.5H1000">
+</path>
+</g>
+<g fill="none" stroke="#1E4566" stroke-width="2" stroke-linecap="round">
+<path d="M1000 312C972 296 950 276 922 262C880 240 820 214 766 186C700 152 640 128 590 102C540 76 480 50 436 0">
+</path>
+<path d="M132 793C140 700 150 600 160 520C166 470 150 420 128 360C104 290 84 200 70 0">
+</path>
+<path d="M352 560C360 500 380 420 400 330C410 270 414 220 418 176C424 120 440 60 456 0">
+</path>
+<path d="M512 512C560 470 620 420 680 360C740 310 820 280 900 266">
+</path>
+</g>
+<g fill="none" stroke="#2A3746" stroke-linecap="round">
+<path stroke-width="3" d="M932 268C880 290 820 300 760 290C700 280 640 250 560 228C500 212 450 196 418 186C340 168 260 150 180 140C120 132 60 128 0 126">
+</path>
+<path stroke-width="1.5" d="M435 327C420 370 400 410 382 448C340 466 280 470 230 468C200 466 180 464 160 462">
+</path>
+<path stroke-width="1.5" d="M932 268C860 330 760 400 640 470C600 494 560 520 512 504">
+</path>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="10" fill="#6F8197">
+<text x="34" y="16">15°30′E</text>
+<text x="328" y="16">16°00′E</text>
+<text x="622" y="16">16°30′E</text>
+<text x="916" y="16">17°00′E</text>
+<text x="6" y="134">51°15′N</text>
+<text x="6" y="367">51°00′N</text>
+<text x="6" y="600">50°45′N</text>
+</g>
+<g font-family="IBM Plex Sans, sans-serif" font-size="11" font-style="italic" fill="#6F8197" letter-spacing="1.5">
+<text x="70" y="724">KARKONOSZE</text>
+<text x="246" y="372">GÓRY KACZAWSKIE</text>
+<text x="452" y="664">GÓRY WAŁBRZYSKIE</text>
+<text x="722" y="540">Ślęża</text>
+</g>
+<g font-family="IBM Plex Sans, sans-serif">
+<circle cx="929" cy="270" r="3.5" fill="#6F8197">
+</circle>
+<text x="929" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#B4C0CD">Wrocław</text>
+<circle cx="417.6" cy="177.3" r="3.5" fill="#6F8197">
+</circle>
+<text x="427.6" y="169.3" text-anchor="start" font-size="14" font-weight="600" fill="#B4C0CD">Legnica</text>
+<circle cx="673.5" cy="220.2" r="2.6" fill="#6F8197">
+</circle>
+<text x="673.5" y="210.2" text-anchor="middle" font-size="12" font-weight="400" fill="#93A2B3">Środa Śląska</text>
+<circle cx="435.3" cy="326.6" r="2.6" fill="#6F8197">
+</circle>
+<text x="444.3" y="330.6" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Jawor</text>
+<circle cx="529.4" cy="410.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="538.4" y="426.5" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Strzegom</text>
+<circle cx="511.7" cy="503.8" r="2.6" fill="#6F8197">
+</circle>
+<text x="520.7" y="507.8" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Świebodzice</text>
+<circle cx="488.2" cy="587.8" r="3.5" fill="#6F8197">
+</circle>
+<text x="498.2" y="592.8" text-anchor="start" font-size="14" font-weight="600" fill="#B4C0CD">Wałbrzych</text>
+<circle cx="611.7" cy="522.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="620.7" y="526.5" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Świdnica</text>
+<circle cx="382.3" cy="447.8" r="2.6" fill="#6F8197">
+</circle>
+<text x="382.3" y="467.8" text-anchor="middle" font-size="12" font-weight="400" fill="#93A2B3">Bolków</text>
+<circle cx="341" cy="578.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="341" y="596.5" text-anchor="middle" font-size="12" font-weight="400" fill="#93A2B3">Kamienna Góra</text>
+<circle cx="176.5" cy="578.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="185.5" y="582.5" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Karpacz</text>
+<circle cx="276.5" cy="251.9" r="2.6" fill="#6F8197">
+</circle>
+<text x="285.5" y="255.9" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Złotoryja</text>
+<circle cx="82.3" cy="270.6" r="2.6" fill="#6F8197">
+</circle>
+<text x="91.3" y="274.6" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Lwówek Śląski</text>
+<circle cx="158.8" cy="462.8" r="3.5" fill="#6F8197">
+</circle>
+<text x="148.8" y="454.8" text-anchor="end" font-size="14" font-weight="600" fill="#B4C0CD">Jelenia Góra</text>
+</g>
+</svg>
+</div>
+<div style="position:relative;margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 18px;border-radius:12px;background:rgba(17,24,33,.95);border:1px solid #2E3B4C;text-align:center;max-width:230px">
+<span style="width:40px;height:40px;border-radius:50%;background:rgba(77,163,255,.14);color:#4DA3FF;display:grid;place-items:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="7">
+</circle>
+<path d="M12 2v4M12 18v4M2 12h4M18 12h4">
+</path>
+</svg>
+</span>
+<span style="font-weight:600">Kliknij na mapie punkt startu</span>
+<span style="font-size:12px;color:#9AA7B6">albo wyszukaj miejscowość lub kod ICAO w panelu</span>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#9AA7B6">Stan 3 · Błędy walidacji</span>
+<div style="flex:1;border:1px solid #253241;border-radius:14px;background:#111821;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative">
+<div style="display:flex;flex-direction:column;gap:5px">
+<span style="font-size:12px;font-weight:500;color:#8796A8;letter-spacing:.02em">Punkt lądowania</span>
+<div style="display:flex;align-items:center;gap:10px;background:#0D1218;border:1px solid #2E3B4C;border-radius:10px;box-sizing:border-box;border-color:#FF5D57;padding:0 12px;min-height:44px">
+<input type="text" aria-label="Punkt lądowania" aria-invalid="true" value="Wrocław, Port Lotniczy" style="flex:1;min-width:0;background:transparent;border:0;color:#E6EDF3;font-size:15px;padding:6px 0;font-size:14px">
+</div>
+<span role="alert" style="display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#FF8A85">
+<span style="display:flex;margin-top:1px">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>Punkty startu i lądowania są zbyt blisko (0,4 km). Minimum to 1 km.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:5px">
+<span style="font-size:12px;font-weight:500;color:#8796A8;letter-spacing:.02em">Czas odlotu</span>
+<div style="display:flex;align-items:center;gap:10px;background:#0D1218;border:1px solid #2E3B4C;border-radius:10px;box-sizing:border-box;border-color:#FF5D57;padding:0 12px;min-height:44px">
+<input type="text" aria-label="Czas odlotu" aria-invalid="true" value="pt, 4 grudnia 2026, 10:00" style="flex:1;min-width:0;background:transparent;border:0;color:#E6EDF3;font-size:15px;padding:6px 0;font-size:14px">
+</div>
+<span role="alert" style="display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#FF8A85">
+<span style="display:flex;margin-top:1px">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>Wybierz czas od teraz do +48 h.</span>
+</div>
+<div role="alert" style="display:flex;gap:8px;padding:10px 12px;border-radius:8px;background:rgba(255,93,87,.08);border:1px solid rgba(255,93,87,.4);font-size:12px;color:#F3C1BE">
+<span style="color:#FF5D57;display:flex">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>Trasa ma <span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">&nbsp;342 km</span>. Maksymalny zasięg to 300 km.</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#9AA7B6">Stan 4 · Ładowanie</span>
+<div style="flex:1;border:1px solid #253241;border-radius:14px;background:#111821;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative">
+<div aria-live="polite" style="display:flex;align-items:center;gap:10px">
+<span style="color:#4DA3FF;display:flex">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3a9 9 0 1 0 9 9">
+</path>
+</svg>
+</span>
+<span style="font-weight:600">Pobieram pogodę dla 9 punktów…</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+<span style="display:flex;align-items:center;gap:8px">
+<span style="color:#3FB950;display:flex">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12.5l4.5 4.5L19 7.5">
+</path>
+</svg>
+</span>Wyznaczono trasę: 80 km, 9 punktów</span>
+<span style="display:flex;align-items:center;gap:8px">
+<span style="color:#4DA3FF;display:flex">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3a9 9 0 1 0 9 9">
+</path>
+</svg>
+</span>Prognoza modelowa (Open-Meteo)</span>
+<span style="display:flex;align-items:center;gap:8px;color:#9AA7B6">
+<span style="display:flex">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3.5" y="5" width="17" height="15" rx="2">
+</rect>
+<path d="M3.5 10h17M8 3v4M16 3v4">
+</path>
+</svg>
+</span>METAR/TAF dla A i B</span>
+</div>
+<div style="border:1px solid #253241;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px;align-items:center">
+<span style="width:44px;height:44px;border-radius:11px;background:#1C2530">
+</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:6px">
+<span style="display:block;height:8px;width:50%;border-radius:4px;background:#1C2530">
+</span>
+<span style="display:block;height:16px;width:80%;border-radius:4px;background:#1C2530">
+</span>
+</span>
+</div>
+<span style="display:block;height:10px;width:100%;border-radius:4px;background:#1C2530">
+</span>
+<span style="display:block;height:10px;width:70%;border-radius:4px;background:#1C2530">
+</span>
+<div style="display:flex;gap:3px">
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#1C2530">
+</span>
+</div>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#9AA7B6">Stan 7 · Błąd źródła danych</span>
+<div style="flex:1;border:1px solid #253241;border-radius:14px;background:#111821;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative">
+<div style="margin:auto 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+<span style="width:48px;height:48px;border-radius:12px;background:rgba(139,152,168,.15);color:#C9D4E0;display:grid;place-items:center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 3l18 18">
+</path>
+<path d="M8.5 6.3A6 6 0 0 1 17.6 10H18a4 4 0 0 1 2.4 7.2">
+</path>
+<path d="M17 19H7a5 5 0 0 1-1.6-9.7">
+</path>
+</svg>
+</span>
+<div>
+<div style="font-size:17px;font-weight:600">Nie udało się pobrać pogody</div>
+<div style="font-size:13px;color:#9AA7B6;margin-top:4px">Źródło główne i zapasowe nie odpowiadają. Twoja trasa i parametry zostały zachowane.</div>
+</div>
+<span style="font-size:11px;color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">WEATHER_PROVIDER_UNAVAILABLE · 502</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;border:0;background:#4DA3FF;color:#06121F;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;box-sizing:border-box;min-height:44px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8">
+</path>
+<path d="M4 4v4h4">
+</path>
+<path d="M4 13a8 8 0 0 0 14.5 4.5L20 16">
+</path>
+<path d="M20 20v-4h-4">
+</path>
+</svg>Spróbuj ponownie</button>
+<button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box">Wróć do formularza</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:16px">
+<div>
+<h2 style="margin:0;font-size:20px;font-weight:600">Komponenty pomocnicze</h2>
+<span style="font-size:13px;color:#9AA7B6">Otwarcie z linku (stan 8), semantyka statusów i SourceBadge.</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch">
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#9AA7B6">Stan 8 · Otwarcie z udostępnionego linku</span>
+<div style="flex:1;border:1px solid #253241;border-radius:14px;background:#111821;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative">
+<div role="status" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.4)">
+<span style="color:#4DA3FF;display:flex;margin-top:1px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1">
+</path>
+<path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1">
+</path>
+</svg>
+</span>
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:600">Otworzono udostępnioną trasę</span>
+<span style="font-size:13px;color:#C9D4E0">
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">EPWR → EPJG</span> · odlot 08:30 · 100 kt · Standardowy VFR. Oceniam ponownie z aktualnymi danymi.</span>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#9AA7B6">
+<span style="color:#4DA3FF;display:flex">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3a9 9 0 1 0 9 9">
+</path>
+</svg>
+</span>Formularz wypełniony z linku, wynik się ładuje…</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#9AA7B6">Status: kolor, ikona, etykieta, linia</span>
+<div style="flex:1;border:1px solid #253241;border-radius:14px;background:#111821;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative">
+<div style="display:grid;grid-template-columns:150px 36px minmax(0,1fr);align-items:center;gap:10px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500;justify-self:start">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>Można lecieć</span>
+<svg width="36" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="36" y2="4" stroke="#3FB950" stroke-width="4">
+</line>
+</svg>
+<span style="font-size:12px;color:#9AA7B6">GO · warunki w normie</span>
+</div>
+<div style="display:grid;grid-template-columns:150px 36px minmax(0,1fr);align-items:center;gap:10px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(227,167,47,.13);color:#E3A72F;font-size:13px;font-weight:500;justify-self:start">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>Warunki graniczne</span>
+<svg width="36" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="36" y2="4" stroke="#E3A72F" stroke-width="4" stroke-dasharray="7 3">
+</line>
+</svg>
+<span style="font-size:12px;color:#9AA7B6">MARGINAL · blisko progów, decyzja pilota</span>
+</div>
+<div style="display:grid;grid-template-columns:150px 36px minmax(0,1fr);align-items:center;gap:10px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,93,87,.13);color:#FF5D57;font-size:13px;font-weight:500;justify-self:start">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>Nie lecieć</span>
+<svg width="36" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="36" y2="4" stroke="#FF5D57" stroke-width="4" stroke-dasharray="3 3">
+</line>
+</svg>
+<span style="font-size:12px;color:#9AA7B6">NO_GO · przekroczony próg</span>
+</div>
+<div style="display:grid;grid-template-columns:150px 36px minmax(0,1fr);align-items:center;gap:10px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(139,152,168,.15);color:#8B98A8;font-size:13px;font-weight:500;justify-self:start">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.2.9-1.2 1.7v.6">
+</path>
+<path d="M12 17.3v.1">
+</path>
+</svg>Brak danych</span>
+<svg width="36" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="36" y2="4" stroke="#8B98A8" stroke-width="4" stroke-dasharray="1 3">
+</line>
+</svg>
+<span style="font-size:12px;color:#9AA7B6">UNKNOWN · brak danych dla punktu</span>
+</div>
+<p style="margin:0;font-size:12px;color:#9AA7B6">Status zawsze jako ikona + tekst. Na mapie dodatkowo styl linii.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#9AA7B6">SourceBadge i surowe dane</span>
+<div style="flex:1;border:1px solid #253241;border-radius:14px;background:#111821;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative">
+<div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+<div style="display:flex;gap:10px;align-items:center">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+<span>Open-Meteo · ważne 07:00–08:00Z</span>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C4B1FF;background:rgba(167,139,250,.16)">METAR</span>
+<span>EPWR · obserwacja 07:00Z, 25 min temu</span>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C4B1FF;background:rgba(167,139,250,.16)">TAF</span>
+<span>EPWR · wydany 17:00Z</span>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+<span>pułap z modelu, (T − Td) × 400</span>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#B4C0CD;background:rgba(139,152,168,.15)">Brak</span>
+<span>brak stacji w promieniu 30 km</span>
+</div>
+</div>
+<pre style="margin:0;padding:10px 12px;border-radius:8px;background:#0A0E13;border:1px solid #1C2530;font-size:12px;color:#C9D4E0;white-space:pre-wrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">METAR EPWR 020700Z 24007KT 7000 BKN018 03/01 Q1021</pre>
+</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1320}}">
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+
+
+</body>
+</html>

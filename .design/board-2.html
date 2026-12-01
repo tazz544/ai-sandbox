@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HeliRoute · Wynik oceny</title>
+<script src="33a9597e-1bc3-47ea-b657-7dfc92106c65">
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0E13}
+a{color:#6CB4FF}a:hover{color:#A6D2FF}
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;background:#0A0E13;color:#E6EDF3;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;line-height:1.45;display:flex;flex-direction:column">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 20px;background:#0D1218;border-bottom:1px solid #253241">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;margin-right:auto;color:#E6EDF3;text-decoration:none">
+<span style="width:36px;height:36px;border-radius:9px;background:rgba(77,163,255,.14);color:#4DA3FF;display:grid;place-items:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 5h18">
+</path>
+<path d="M12 5v3">
+</path>
+<path d="M5 12.5A5.5 4.5 0 0 1 15.5 11H17v3.5a2.5 2.5 0 0 1-2.5 2.5H8a3 3 0 0 1-3-3z">
+</path>
+<path d="M17 12h4.5">
+</path>
+<path d="M21.5 10v4">
+</path>
+<path d="M7 20.5h10">
+</path>
+<path d="M9 17v3.5M14 17v3.5">
+</path>
+</svg>
+</span>
+<span style="display:flex;flex-direction:column;line-height:1.2">
+<span style="font-weight:700;font-size:16px;letter-spacing:.02em">HeliRoute</span>
+<span style="font-size:12px;color:#9AA7B6">Pogoda na trasie VFR</span>
+</span>
+</a>
+<div role="group" aria-label="Format czasu" style="display:flex;gap:2px;padding:2px;border:1px solid #2E3B4C;border-radius:10px;background:#0A0E13">
+<button type="button" aria-pressed="true" style="min-height:38px;padding:0 12px;border:0;border-radius:7px;background:#1E2935;color:#E6EDF3;font-size:13px;font-weight:500;cursor:pointer">Czas lokalny</button>
+<button type="button" aria-pressed="false" style="min-height:38px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:#9AA7B6;font-size:13px;font-weight:500;cursor:pointer;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">UTC (Z)</button>
+</div>
+<button type="button" aria-label="Przełącz na tryb jasny" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box;width:44px;padding:0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z">
+</path>
+</svg>
+</button>
+<a href="Profile.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12">
+</path>
+<circle cx="16" cy="6" r="2">
+</circle>
+<circle cx="10" cy="12" r="2">
+</circle>
+<circle cx="18" cy="18" r="2">
+</circle>
+</svg>Profile minimów</a>
+</header>
+<div role="note" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 20px;background:#16130A;border-bottom:1px solid #3A3118;color:#E8D9AA;font-size:13px">
+<span style="color:#F2C94C;display:flex">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M12 11v6">
+</path>
+<path d="M12 7.5v.1">
+</path>
+</svg>
+</span>
+<span>
+<strong style="font-weight:600;color:#F5D57A">Narzędzie poglądowe.</strong> Nie zastępuje oficjalnego briefingu meteorologicznego ani decyzji pilota dowódcy.</span>
+<span style="margin-left:auto;padding:2px 8px;border-radius:6px;border:1px solid #4A3E1C;font-size:12px;color:#E8D9AA">Progi: wartości demonstracyjne</span>
+</div>
+
+<main style="flex:1 0 auto;display:flex;flex-wrap:wrap-reverse;align-items:stretch">
+<aside aria-label="Wynik oceny" style="flex:1 1 400px;max-width:100%;box-sizing:border-box;background:#111821;border-right:1px solid #253241;padding:20px 24px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:8px">
+<a href="Main.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box;padding:0 14px 0 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M19 12H5">
+</path>
+<path d="M11 6l-6 6 6 6">
+</path>
+</svg>Edytuj trasę</a>
+<button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box;margin-left:auto">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1">
+</path>
+<path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1">
+</path>
+</svg>Udostępnij link</button>
+</div>
+<div>
+<h1 style="margin:0;font-size:20px;font-weight:600;line-height:1.3">Wrocław-Strachowice → Jelenia Góra</h1>
+<div style="margin-top:4px;font-size:13px;color:#9AA7B6;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">EPWR → EPJG · odlot śr 2.12, 08:30 (07:30Z) · 100 kt · 1000 ft AGL</div>
+</div>
+<section aria-label="Werdykt" style="border:1px solid rgba(255,93,87,.45);background:rgba(255,93,87,.06);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="flex:0 0 56px;height:56px;border-radius:14px;background:rgba(255,93,87,.16);color:#FF5D57;display:grid;place-items:center">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>
+<div style="display:flex;flex-direction:column">
+<span style="font-size:12px;color:#F3B0AC;letter-spacing:.08em;text-transform:uppercase">Werdykt dla trasy</span>
+<span style="font-size:32px;font-weight:700;line-height:1.1;color:#FF6F69">Nie lecieć</span>
+</div>
+</div>
+<p style="margin:0">Minima przekroczone na odcinkach <span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">60–80 km</span>: niski pułap i mgła przed lądowaniem w Jeleniej Górze.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2A2F38;border-radius:10px;overflow:hidden">
+<div style="background:#12161D;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;color:#9AA7B6">Dystans</span>
+<span style="font-size:17px;font-weight:600;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">80 km</span>
+<span style="font-size:12px;color:#9AA7B6">43,4 NM</span>
+</div>
+<div style="background:#12161D;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;color:#9AA7B6">Czas lotu</span>
+<span style="font-size:17px;font-weight:600;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">26 min</span>
+<span style="font-size:12px;color:#9AA7B6">bez wiatru, 100 kt</span>
+</div>
+<div style="background:#12161D;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;color:#9AA7B6">Kurs rzeczywisty</span>
+<span style="font-size:17px;font-weight:600;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">254°</span>
+<span style="font-size:12px;color:#9AA7B6">ortodroma</span>
+</div>
+<div style="background:#12161D;padding:10px 12px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;color:#9AA7B6">Lądowanie (ETA B)</span>
+<span style="font-size:17px;font-weight:600;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:56</span>
+<span style="font-size:12px;color:#9AA7B6">07:56Z</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#9AA7B6">
+<span>Odcinki trasy</span>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">A 0 km → B 80 km</span>
+</div>
+<div style="display:flex;gap:3px" aria-hidden="true">
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#3FB950;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#E3A72F;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#FF5D57;">
+</span>
+<span style="flex:1;height:10px;border-radius:3px;background:#FF5D57;">
+</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(63,185,80,.13);color:#3FB950;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">4</span>Można lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(227,167,47,.13);color:#E3A72F;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Warunki graniczne</span>
+<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,93,87,.13);color:#FF5D57;font-size:13px;font-weight:500">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+<span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:600">2</span>Nie lecieć</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase">Główne przyczyny</span>
+<a href="Szczegoly.dc.html" aria-label="Nie lecieć: Separacja od chmur 900 ft na 70 km, ETA 08:53. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#FF5D57">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Separacja od chmur <span style="font-weight:600;color:#FF5D57;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">900 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">pułap poniżej wysokości przelotu 1000 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">70 km</span>
+<span>08:53</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Nie lecieć: Widzialność 1200 m na 80 km, ETA 08:56. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#FF5D57">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Widzialność <span style="font-weight:600;color:#FF5D57;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1200 m</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg 1500 m</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">80 km</span>
+<span>08:56</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Nie lecieć: Pułap chmur (szac.) 400 ft na 80 km, ETA 08:56. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#FF5D57">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Pułap chmur (szac.) <span style="font-weight:600;color:#FF5D57;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">400 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg 600 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">80 km</span>
+<span>08:56</span>
+</span>
+</a>
+<sc-if value="{{ showAll }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<a href="Szczegoly.dc.html" aria-label="Nie lecieć: Separacja od chmur 400 ft na 80 km, ETA 08:56. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#FF5D57">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Separacja od chmur <span style="font-weight:600;color:#FF5D57;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">400 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">pułap poniżej wysokości przelotu 1000 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">80 km</span>
+<span>08:56</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Pułap chmur (szac.) 1400 ft na 50 km, ETA 08:46. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Pułap chmur (szac.) <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1400 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg 1500 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">50 km</span>
+<span>08:46</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Separacja od chmur 1400 ft na 50 km, ETA 08:46. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Separacja od chmur <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1400 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg: przelot + 500 ft = 1500 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">50 km</span>
+<span>08:46</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Widzialność 4000 m na 60 km, ETA 08:49. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Widzialność <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">4000 m</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg 5000 m</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">60 km</span>
+<span>08:49</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Pułap chmur (szac.) 1100 ft na 60 km, ETA 08:49. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Pułap chmur (szac.) <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1100 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg 1500 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">60 km</span>
+<span>08:49</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Separacja od chmur 1100 ft na 60 km, ETA 08:49. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Separacja od chmur <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1100 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg: przelot + 500 ft = 1500 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">60 km</span>
+<span>08:49</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Widzialność 2500 m na 70 km, ETA 08:53. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Widzialność <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">2500 m</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg 5000 m</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">70 km</span>
+<span>08:53</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Pułap chmur (szac.) 900 ft na 70 km, ETA 08:53. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Pułap chmur (szac.) <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">900 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg 1500 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">70 km</span>
+<span>08:53</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Izoterma 0°C (oblodzenie) 1900 ft na 70 km, ETA 08:53. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Izoterma 0°C (oblodzenie) <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1900 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg: przelot + 1000 ft = 2000 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">70 km</span>
+<span>08:53</span>
+</span>
+</a>
+<a href="Szczegoly.dc.html" aria-label="Warunki graniczne: Izoterma 0°C (oblodzenie) 1500 ft na 80 km, ETA 08:56. Otwórz szczegóły odcinka" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#0D1218;border:1px solid #232D3A;color:#E6EDF3;text-decoration:none">
+<span style="display:flex;margin-top:2px;color:#E3A72F">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500">Izoterma 0°C (oblodzenie) <span style="font-weight:600;color:#E3A72F;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1500 ft</span>
+</span>
+<span style="font-size:12px;color:#9AA7B6">próg: przelot + 1000 ft = 2000 ft</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#9AA7B6;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#C9D4E0">80 km</span>
+<span>08:56</span>
+</span>
+</a>
+</div>
+</sc-if>
+<button type="button" onClick="{{ toggleReasons }}" aria-expanded="{{ showAll }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3B4C;background:#111821;color:#E6EDF3;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;box-sizing:border-box;background:transparent;width:100%">{{ toggleLabel }}</button>
+</div>
+</section>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<label for="profile-r" style="font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase">Profil minimów</label>
+<a href="Profile.dc.html" style="font-size:13px;font-weight:500;min-height:32px;display:inline-flex;align-items:center">Edytuj progi</a>
+</div>
+<div style="position:relative">
+<select id="profile-r" style="width:100%;appearance:none;min-height:48px;box-sizing:border-box;background:#0D1218;border:1px solid #2E3B4C;border-radius:10px;padding:0 40px 0 12px;color:#E6EDF3;font-size:15px;cursor:pointer">
+<option>Standardowy VFR</option>
+<option>Konserwatywny</option>
+<option>Moje minima zimowe</option>
+</select>
+<span style="position:absolute;right:12px;top:14px;pointer-events:none;color:#9AA7B6;display:flex">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 9l6 6 6-6">
+</path>
+</svg>
+</span>
+</div>
+<span style="font-size:12px;color:#9AA7B6">Zmiana profilu przelicza werdykt od razu, bez ponownego pobierania pogody.</span>
+</div>
+<section aria-labelledby="src-h" style="display:flex;flex-direction:column;gap:10px">
+<h2 id="src-h" style="margin:0;font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase">Źródła danych</h2>
+<div style="display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid #253241;border-radius:12px;background:#0D1218;font-size:13px">
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+<span>Open-Meteo, prognoza godzinowa dla 9 punktów. <span style="color:#9AA7B6">Pobrano 1.12, 21:40</span>
+</span>
+</div>
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C4B1FF;background:rgba(167,139,250,.16)">TAF</span>
+<span>EPWR (punkt A), połączony z modelem, bardziej restrykcyjna wartość. <span style="color:#9AA7B6">Wydany 17:00Z</span>
+</span>
+</div>
+<pre style="margin:0;padding:10px 12px;border-radius:8px;background:#0A0E13;border:1px solid #1C2530;font-size:12px;color:#C9D4E0;white-space:pre-wrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">TAF EPWR 011700Z 0118/0218 24008KT 9999 BKN024
+  BECMG 0206/0208 7000 BKN018</pre>
+<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;background:rgba(227,167,47,.08);border:1px solid rgba(227,167,47,.3)">
+<span style="color:#E3A72F;display:flex;margin-top:1px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M12 11v6">
+</path>
+<path d="M12 7.5v.1">
+</path>
+</svg>
+</span>
+<span>Brak lotniska z METAR/TAF w promieniu 30 km od B. Ocena dla Jeleniej Góry opiera się tylko na modelu.</span>
+</div>
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+<span>Pułap z modelu: zachmurzenie niskie ≥ 62,5% i wzór <span style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">(T − Td) × 400 ft</span>.</span>
+</div>
+</div>
+</section>
+</aside>
+<div style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:20px;display:flex;flex-direction:column;gap:20px">
+<section aria-label="Mapa trasy pokolorowana według statusu odcinków" style="position:relative;height:520px;border-radius:14px;overflow:hidden;border:1px solid #253241;background:#0D131A">
+<svg viewBox="0 0 1000 793" preserveAspectRatio="xMidYMid slice" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block" role="img" aria-label="Trasa EPWR do EPJG: odcinki 0–40 km można lecieć, 40–60 km warunki graniczne, 60–80 km nie lecieć. Te same dane w tabeli punktów poniżej.">
+<rect x="0" y="0" width="1000" height="793" fill="#0D131A">
+</rect>
+<g fill="#121C26" stroke="#1C2936" stroke-width="1">
+<path d="M0 600C50 585 110 598 170 584C220 572 268 588 302 622C322 660 330 720 336 793H0Z">
+</path>
+<path d="M0 470C30 478 58 506 76 540C88 566 70 590 40 596L0 600Z">
+</path>
+<path d="M232 515C255 488 300 490 322 516C338 542 324 578 292 586C262 590 238 562 232 515Z">
+</path>
+<path d="M222 335C270 300 362 306 404 348C426 380 388 414 332 410C280 406 236 384 222 335Z">
+</path>
+<path d="M418 558C470 536 546 542 604 578C646 610 648 684 604 724C544 764 470 746 430 704C398 664 398 590 418 558Z">
+</path>
+<path d="M712 482C728 468 752 472 762 490C768 508 750 520 730 517C712 512 706 496 712 482Z">
+</path>
+</g>
+<g fill="#162330">
+<path d="M40 650C100 630 180 630 250 650C285 680 295 730 300 793H20Z">
+</path>
+<path d="M262 526C280 510 302 514 310 530C314 548 300 566 282 566C266 562 258 546 262 526Z">
+</path>
+<path d="M262 350C300 330 350 336 376 360C384 380 360 394 330 392C296 390 270 376 262 350Z">
+</path>
+<path d="M460 600C500 586 556 596 586 620C606 650 596 690 566 706C524 720 476 706 456 676C440 650 444 616 460 600Z">
+</path>
+</g>
+<g fill="#17212C">
+<ellipse cx="932" cy="268" rx="62" ry="40">
+</ellipse>
+<ellipse cx="418" cy="176" rx="26" ry="18">
+</ellipse>
+<ellipse cx="488" cy="590" rx="24" ry="18">
+</ellipse>
+<ellipse cx="160" cy="462" rx="24" ry="16">
+</ellipse>
+</g>
+<g fill="none" stroke="#18222D" stroke-width="1" stroke-dasharray="2 5">
+<path d="M29 0V793M323.5 0V793M617.6 0V793M911.8 0V793M0 140H1000M0 373.2H1000M0 606.5H1000">
+</path>
+</g>
+<g fill="none" stroke="#1E4566" stroke-width="2" stroke-linecap="round">
+<path d="M1000 312C972 296 950 276 922 262C880 240 820 214 766 186C700 152 640 128 590 102C540 76 480 50 436 0">
+</path>
+<path d="M132 793C140 700 150 600 160 520C166 470 150 420 128 360C104 290 84 200 70 0">
+</path>
+<path d="M352 560C360 500 380 420 400 330C410 270 414 220 418 176C424 120 440 60 456 0">
+</path>
+<path d="M512 512C560 470 620 420 680 360C740 310 820 280 900 266">
+</path>
+</g>
+<g fill="none" stroke="#2A3746" stroke-linecap="round">
+<path stroke-width="3" d="M932 268C880 290 820 300 760 290C700 280 640 250 560 228C500 212 450 196 418 186C340 168 260 150 180 140C120 132 60 128 0 126">
+</path>
+<path stroke-width="1.5" d="M435 327C420 370 400 410 382 448C340 466 280 470 230 468C200 466 180 464 160 462">
+</path>
+<path stroke-width="1.5" d="M932 268C860 330 760 400 640 470C600 494 560 520 512 504">
+</path>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="10" fill="#6F8197">
+<text x="34" y="16">15°30′E</text>
+<text x="328" y="16">16°00′E</text>
+<text x="622" y="16">16°30′E</text>
+<text x="916" y="16">17°00′E</text>
+<text x="6" y="134">51°15′N</text>
+<text x="6" y="367">51°00′N</text>
+<text x="6" y="600">50°45′N</text>
+</g>
+<g font-family="IBM Plex Sans, sans-serif" font-size="11" font-style="italic" fill="#6F8197" letter-spacing="1.5">
+<text x="70" y="724">KARKONOSZE</text>
+<text x="246" y="372">GÓRY KACZAWSKIE</text>
+<text x="452" y="664">GÓRY WAŁBRZYSKIE</text>
+<text x="722" y="540">Ślęża</text>
+</g>
+<g font-family="IBM Plex Sans, sans-serif">
+<circle cx="929" cy="270" r="3.5" fill="#6F8197">
+</circle>
+<text x="929" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#B4C0CD">Wrocław</text>
+<circle cx="417.6" cy="177.3" r="3.5" fill="#6F8197">
+</circle>
+<text x="427.6" y="169.3" text-anchor="start" font-size="14" font-weight="600" fill="#B4C0CD">Legnica</text>
+<circle cx="673.5" cy="220.2" r="2.6" fill="#6F8197">
+</circle>
+<text x="673.5" y="210.2" text-anchor="middle" font-size="12" font-weight="400" fill="#93A2B3">Środa Śląska</text>
+<circle cx="435.3" cy="326.6" r="2.6" fill="#6F8197">
+</circle>
+<text x="444.3" y="330.6" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Jawor</text>
+<circle cx="529.4" cy="410.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="538.4" y="426.5" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Strzegom</text>
+<circle cx="511.7" cy="503.8" r="2.6" fill="#6F8197">
+</circle>
+<text x="520.7" y="507.8" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Świebodzice</text>
+<circle cx="488.2" cy="587.8" r="3.5" fill="#6F8197">
+</circle>
+<text x="498.2" y="592.8" text-anchor="start" font-size="14" font-weight="600" fill="#B4C0CD">Wałbrzych</text>
+<circle cx="611.7" cy="522.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="620.7" y="526.5" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Świdnica</text>
+<circle cx="382.3" cy="447.8" r="2.6" fill="#6F8197">
+</circle>
+<text x="382.3" y="467.8" text-anchor="middle" font-size="12" font-weight="400" fill="#93A2B3">Bolków</text>
+<circle cx="341" cy="578.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="341" y="596.5" text-anchor="middle" font-size="12" font-weight="400" fill="#93A2B3">Kamienna Góra</text>
+<circle cx="176.5" cy="578.5" r="2.6" fill="#6F8197">
+</circle>
+<text x="185.5" y="582.5" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Karpacz</text>
+<circle cx="276.5" cy="251.9" r="2.6" fill="#6F8197">
+</circle>
+<text x="285.5" y="255.9" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Złotoryja</text>
+<circle cx="82.3" cy="270.6" r="2.6" fill="#6F8197">
+</circle>
+<text x="91.3" y="274.6" text-anchor="start" font-size="12" font-weight="400" fill="#93A2B3">Lwówek Śląski</text>
+<circle cx="158.8" cy="462.8" r="3.5" fill="#6F8197">
+</circle>
+<text x="148.8" y="454.8" text-anchor="end" font-size="14" font-weight="600" fill="#B4C0CD">Jelenia Góra</text>
+</g>
+
+<line x1="844.5" y1="277.4" x2="197.4" y2="467.5" stroke="#0A0E13" stroke-width="11" stroke-linecap="round">
+</line>
+<line x1="844.5" y1="277.4" x2="763.6" y2="301.2" stroke="#3FB950" stroke-width="5">
+</line>
+<line x1="763.6" y1="301.2" x2="682.7" y2="324.9" stroke="#3FB950" stroke-width="5">
+</line>
+<line x1="682.7" y1="324.9" x2="601.8" y2="348.7" stroke="#3FB950" stroke-width="5">
+</line>
+<line x1="601.8" y1="348.7" x2="521.0" y2="372.4" stroke="#3FB950" stroke-width="5">
+</line>
+<line x1="521.0" y1="372.4" x2="440.1" y2="396.2" stroke="#E3A72F" stroke-width="5" stroke-dasharray="14 6">
+</line>
+<line x1="440.1" y1="396.2" x2="359.2" y2="420.0" stroke="#E3A72F" stroke-width="5" stroke-dasharray="14 6">
+</line>
+<line x1="359.2" y1="420.0" x2="278.3" y2="443.7" stroke="#FF5D57" stroke-width="5" stroke-dasharray="5 5">
+</line>
+<line x1="278.3" y1="443.7" x2="197.4" y2="467.5" stroke="#FF5D57" stroke-width="5" stroke-dasharray="5 5">
+</line>
+<circle cx="763.6" cy="301.2" r="5" fill="#3FB950" stroke="#0A0E13" stroke-width="2">
+</circle>
+<circle cx="682.7" cy="324.9" r="5" fill="#3FB950" stroke="#0A0E13" stroke-width="2">
+</circle>
+<circle cx="601.8" cy="348.7" r="5" fill="#3FB950" stroke="#0A0E13" stroke-width="2">
+</circle>
+<circle cx="521.0" cy="372.4" r="5" fill="#3FB950" stroke="#0A0E13" stroke-width="2">
+</circle>
+<circle cx="440.1" cy="396.2" r="5" fill="#E3A72F" stroke="#0A0E13" stroke-width="2">
+</circle>
+<circle cx="359.2" cy="420.0" r="5" fill="#E3A72F" stroke="#0A0E13" stroke-width="2">
+</circle>
+<circle cx="278.3" cy="443.7" r="5" fill="#FF5D57" stroke="#0A0E13" stroke-width="2">
+</circle>
+<circle cx="480.50625" cy="364.33124999999995" r="10" fill="#111821" stroke="#E3A72F" stroke-width="1.5">
+</circle>
+<path d="M480.50625 358.83124999999995L474.50625 368.83124999999995h12Z" fill="none" stroke="#E3A72F" stroke-width="1.8" stroke-linejoin="round">
+</path>
+<circle cx="399.61875" cy="388.09375" r="10" fill="#111821" stroke="#E3A72F" stroke-width="1.5">
+</circle>
+<path d="M399.61875 382.59375L393.61875 392.59375h12Z" fill="none" stroke="#E3A72F" stroke-width="1.8" stroke-linejoin="round">
+</path>
+<circle cx="318.73125" cy="453.85625000000005" r="10" fill="#111821" stroke="#FF5D57" stroke-width="1.5">
+</circle>
+<circle cx="318.73125" cy="453.85625000000005" r="5.5" fill="none" stroke="#FF5D57" stroke-width="1.8">
+</circle>
+<path d="M314.83125 449.95625000000007l7.8 7.8" stroke="#FF5D57" stroke-width="1.8">
+</path>
+<circle cx="237.84375" cy="477.61875" r="10" fill="#111821" stroke="#FF5D57" stroke-width="1.5">
+</circle>
+<circle cx="237.84375" cy="477.61875" r="5.5" fill="none" stroke="#FF5D57" stroke-width="1.8">
+</circle>
+<path d="M233.94375 473.71875l7.8 7.8" stroke="#FF5D57" stroke-width="1.8">
+</path>
+<circle cx="278.3" cy="443.7" r="10" fill="none" stroke="#E6EDF3" stroke-width="2">
+</circle>
+<line x1="278.3" y1="432.7" x2="278.3" y2="398" stroke="#E6EDF3" stroke-width="1" stroke-dasharray="2 3">
+</line>
+<rect x="190" y="326" width="208" height="72" rx="8" fill="#111821" stroke="#3A4757">
+</rect>
+<text font-family="IBM Plex Mono, monospace" font-size="12" fill="#9AA7B6" x="202" y="346">70 km · ETA 08:53</text>
+<text font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#FF6F69" x="202" y="366">Nie lecieć</text>
+<text font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#E6EDF3" x="202" y="386">Pułap 900 ft &lt; przelot 1000 ft</text>
+<circle cx="844.5" cy="277.4" r="15" fill="#E6EDF3" stroke="#0A0E13" stroke-width="3">
+</circle>
+<text x="844.5" y="282.4" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700" fill="#0A0E13">A</text>
+<rect x="866" y="292" width="58" height="22" rx="5" fill="#111821" stroke="#2E3B4C">
+</rect>
+<text x="895" y="307" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#E6EDF3">EPWR</text>
+<circle cx="197.4" cy="467.5" r="15" fill="#E6EDF3" stroke="#0A0E13" stroke-width="3">
+</circle>
+<text x="197.4" y="472.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700" fill="#0A0E13">B</text>
+<rect x="120" y="484" width="58" height="22" rx="5" fill="#111821" stroke="#2E3B4C">
+</rect>
+<text x="149" y="499" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#E6EDF3">EPJG</text>
+</svg>
+<div style="position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(17,24,33,.94);border:1px solid #2E3B4C;font-size:13px;color:#C9D4E0">Kliknij odcinek, aby zobaczyć szczegóły</div>
+<div style="position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;flex-direction:column;border:1px solid #2E3B4C;border-radius:10px;overflow:hidden;background:#111821">
+<button type="button" aria-label="Przybliż mapę" style="flex:0 0 44px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#9AA7B6;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:0;color:#E6EDF3">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 5v14M5 12h14">
+</path>
+</svg>
+</button>
+<div style="height:1px;background:#2E3B4C">
+</div>
+<button type="button" aria-label="Oddal mapę" style="flex:0 0 44px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#9AA7B6;display:grid;place-items:center;cursor:pointer;padding:0;border-radius:0;color:#E6EDF3">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+</svg>
+</button>
+</div>
+<button type="button" aria-label="Warstwy mapy" style="flex:0 0 44px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#9AA7B6;display:grid;place-items:center;cursor:pointer;padding:0;background:#111821;border:1px solid #2E3B4C;border-radius:10px;color:#E6EDF3">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l9 5-9 5-9-5 9-5z">
+</path>
+<path d="M3 13l9 5 9-5">
+</path>
+</svg>
+</button>
+</div>
+<div style="position:absolute;right:0;bottom:0;padding:3px 8px;background:rgba(10,14,19,.88);font-size:11px;color:#9AA7B6;border-top-left-radius:6px">Dane mapy © <a href="https://www.openstreetmap.org/copyright">współtwórcy OpenStreetMap</a>
+</div>
+
+<div style="position:absolute;left:16px;bottom:16px;background:rgba(17,24,33,.94);border:1px solid #2E3B4C;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px">
+<span style="font-size:11px;font-weight:600;color:#8796A8;letter-spacing:.1em;text-transform:uppercase">Status odcinka</span>
+<div style="display:flex;align-items:center;gap:8px">
+<svg width="30" height="8" aria-hidden="true">
+<line x1="1" y1="4" x2="29" y2="4" stroke="#3FB950" stroke-width="4">
+</line>
+</svg>
+<span style="color:#3FB950;display:flex">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>
+</span>
+<span>Można lecieć</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<svg width="30" height="8" aria-hidden="true">
+<line x1="1" y1="4" x2="29" y2="4" stroke="#E3A72F" stroke-width="4" stroke-dasharray="7 3">
+</line>
+</svg>
+<span style="color:#E3A72F;display:flex">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>
+</span>
+<span>Warunki graniczne</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<svg width="30" height="8" aria-hidden="true">
+<line x1="1" y1="4" x2="29" y2="4" stroke="#FF5D57" stroke-width="4" stroke-dasharray="3 3">
+</line>
+</svg>
+<span style="color:#FF5D57;display:flex">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>
+</span>
+<span>Nie lecieć</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<svg width="30" height="8" aria-hidden="true">
+<line x1="1" y1="4" x2="29" y2="4" stroke="#8B98A8" stroke-width="4" stroke-dasharray="1 3">
+</line>
+</svg>
+<span style="color:#8B98A8;display:flex">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.2.9-1.2 1.7v.6">
+</path>
+<path d="M12 17.3v.1">
+</path>
+</svg>
+</span>
+<span>Brak danych</span>
+</div>
+</div>
+</section>
+<section aria-labelledby="chart-h" style="background:#111821;border:1px solid #253241;border-radius:14px;padding:16px 20px 12px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px">
+<div style="margin-right:auto">
+<h2 id="chart-h" style="margin:0;font-size:16px;font-weight:600">Profil trasy</h2>
+<span style="font-size:13px;color:#9AA7B6">Wartości dla ETA nad każdym punktem. Progi profilu Standardowy VFR.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#C9D4E0">
+<span style="display:inline-flex;align-items:center;gap:6px">
+<svg width="26" height="6" aria-hidden="true">
+<line x1="0" y1="3" x2="26" y2="3" stroke="#E3A72F" stroke-width="2" stroke-dasharray="7 3">
+</line>
+</svg>Próg graniczny</span>
+<span style="display:inline-flex;align-items:center;gap:6px">
+<svg width="26" height="6" aria-hidden="true">
+<line x1="0" y1="3" x2="26" y2="3" stroke="#FF5D57" stroke-width="2" stroke-dasharray="3 3">
+</line>
+</svg>Próg nie lecieć</span>
+<span style="display:inline-flex;align-items:center;gap:6px">
+<svg width="26" height="6" aria-hidden="true">
+<line x1="0" y1="3" x2="26" y2="3" stroke="#6CB4FF" stroke-width="2" stroke-dasharray="1 3">
+</line>
+</svg>Wysokość przelotu</span>
+</div>
+</div>
+<div aria-live="polite" style="display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 12px;border-radius:8px;background:#0D1218;border:1px solid #1C2530;font-size:13px;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">
+<span style="color:#E6EDF3">70 km · ETA 08:53</span>
+<span style="color:#9AA7B6">Pułap <span style="color:#E6EDF3">900 ft</span> (szac.)</span>
+<span style="color:#9AA7B6">Widz. <span style="color:#E6EDF3">2500 m</span>
+</span>
+<span style="color:#9AA7B6">Poryw <span style="color:#E6EDF3">12 kt</span>
+</span>
+<span style="display:inline-flex;align-items:center;gap:5px;color:#FF6F69;font-family:'IBM Plex Sans',sans-serif">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>Nie lecieć</span>
+</div>
+<svg viewBox="0 0 960 440" style="width:100%;height:auto;display:block" role="img" aria-label="Wykres pułapu, widzialności i porywów wzdłuż trasy od 0 do 80 km. Pułap i widzialność spadają poniżej progów od 50 km. Porywy w normie.">
+<g font-family="IBM Plex Sans, sans-serif">
+<rect x="71.0" y="6" width="106.8" height="8" rx="2" fill="#3FB950">
+</rect>
+<rect x="179.8" y="6" width="106.8" height="8" rx="2" fill="#3FB950">
+</rect>
+<rect x="288.5" y="6" width="106.8" height="8" rx="2" fill="#3FB950">
+</rect>
+<rect x="397.2" y="6" width="106.8" height="8" rx="2" fill="#3FB950">
+</rect>
+<rect x="506.0" y="6" width="106.8" height="8" rx="2" fill="#E3A72F">
+</rect>
+<rect x="614.8" y="6" width="106.8" height="8" rx="2" fill="#E3A72F">
+</rect>
+<rect x="723.5" y="6" width="106.8" height="8" rx="2" fill="#FF5D57">
+</rect>
+<rect x="832.2" y="6" width="106.8" height="8" rx="2" fill="#FF5D57">
+</rect>
+<text x="62" y="13.5" text-anchor="end" font-size="10" fill="#8796A8">Odcinki</text>
+<text x="70" y="31" font-size="12" font-weight="500" fill="#C9D4E0">Pułap chmur [ft AGL] · szacowany z modelu</text>
+<rect x="70" y="40" width="870" height="100" fill="#0D1218">
+</rect>
+<line x1="70" x2="940" y1="140.0" y2="140.0" stroke="#1C2530">
+</line>
+<text x="62" y="143.5" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">0</text>
+<line x1="70" x2="940" y1="90.0" y2="90.0" stroke="#1C2530">
+</line>
+<text x="62" y="93.5" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">1500</text>
+<line x1="70" x2="940" y1="40.0" y2="40.0" stroke="#1C2530">
+</line>
+<text x="62" y="43.5" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">3000</text>
+<line x1="70" x2="940" y1="90.0" y2="90.0" stroke="#E3A72F" stroke-width="1.5" stroke-dasharray="14 6">
+</line>
+<text x="80" y="86.0" font-size="10.5" fill="#E3A72F" font-family="IBM Plex Mono, monospace">graniczny &lt; 1500</text>
+<line x1="70" x2="940" y1="120.0" y2="120.0" stroke="#FF5D57" stroke-width="1.5" stroke-dasharray="5 4">
+</line>
+<text x="80" y="116.0" font-size="10.5" fill="#FF5D57" font-family="IBM Plex Mono, monospace">nie lecieć &lt; 600</text>
+<line x1="178.8" y1="53.3" x2="396.2" y2="66.7" stroke="#5F6F82" stroke-width="1.5" stroke-dasharray="2 4">
+</line>
+<circle cx="287.5" cy="48" r="4.5" fill="#0D1218" stroke="#8B98A8" stroke-width="1.5">
+</circle>
+<text x="287.5" y="66" text-anchor="middle" font-size="10" fill="#9AA7B6">brak BKN/OVC</text>
+<line x1="70" x2="940" y1="106.7" y2="106.7" stroke="#6CB4FF" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round">
+</line>
+<text x="936" y="102" text-anchor="end" font-size="10.5" fill="#8CC4FF" font-family="IBM Plex Mono, monospace">przelot 1000 ft</text>
+<polyline fill="none" stroke="#C9D4E0" stroke-width="2" points="70.0,80.0 178.8,53.3">
+</polyline>
+<polyline fill="none" stroke="#C9D4E0" stroke-width="2" points="396.2,66.7 505.0,83.3 613.8,93.3 722.5,103.3 831.2,110.0 940.0,126.7">
+</polyline>
+<circle cx="70.0" cy="80.0" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="178.8" cy="53.3" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="396.2" cy="66.7" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="505.0" cy="83.3" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="613.8" cy="93.3" r="4.5" fill="#E3A72F" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="722.5" cy="103.3" r="4.5" fill="#E3A72F" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="831.2" cy="110.0" r="6.5" fill="#FF5D57" stroke="#E6EDF3" stroke-width="2">
+</circle>
+<circle cx="940.0" cy="126.7" r="4.5" fill="#FF5D57" stroke="#0D1218" stroke-width="2">
+</circle>
+<text x="70" y="161" font-size="12" font-weight="500" fill="#C9D4E0">Widzialność [m]</text>
+<rect x="70" y="170" width="870" height="100" fill="#0D1218">
+</rect>
+<line x1="70" x2="940" y1="270.0" y2="270.0" stroke="#1C2530">
+</line>
+<text x="62" y="273.5" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">0</text>
+<line x1="70" x2="940" y1="220.0" y2="220.0" stroke="#1C2530">
+</line>
+<text x="62" y="223.5" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">5000</text>
+<line x1="70" x2="940" y1="170.0" y2="170.0" stroke="#1C2530">
+</line>
+<text x="62" y="173.5" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">10000</text>
+<line x1="70" x2="940" y1="220.0" y2="220.0" stroke="#E3A72F" stroke-width="1.5" stroke-dasharray="14 6">
+</line>
+<text x="80" y="216.0" font-size="10.5" fill="#E3A72F" font-family="IBM Plex Mono, monospace">graniczna &lt; 5000</text>
+<line x1="70" x2="940" y1="255.0" y2="255.0" stroke="#FF5D57" stroke-width="1.5" stroke-dasharray="5 4">
+</line>
+<text x="80" y="251.0" font-size="10.5" fill="#FF5D57" font-family="IBM Plex Mono, monospace">nie lecieć &lt; 1500</text>
+<polyline fill="none" stroke="#C9D4E0" stroke-width="2" points="70.0,200.0 178.8,180.0 287.5,180.0 396.2,190.0 505.0,200.0 613.8,210.0 722.5,230.0 831.2,245.0 940.0,258.0">
+</polyline>
+<circle cx="70.0" cy="200.0" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="178.8" cy="180.0" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="287.5" cy="180.0" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="396.2" cy="190.0" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="505.0" cy="200.0" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="613.8" cy="210.0" r="4.5" fill="#E3A72F" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="722.5" cy="230.0" r="4.5" fill="#E3A72F" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="831.2" cy="245.0" r="6.5" fill="#FF5D57" stroke="#E6EDF3" stroke-width="2">
+</circle>
+<circle cx="940.0" cy="258.0" r="4.5" fill="#FF5D57" stroke="#0D1218" stroke-width="2">
+</circle>
+<text x="70" y="291" font-size="12" font-weight="500" fill="#C9D4E0">Porywy [kt]</text>
+<rect x="70" y="300" width="870" height="100" fill="#0D1218">
+</rect>
+<line x1="70" x2="940" y1="400.0" y2="400.0" stroke="#1C2530">
+</line>
+<text x="62" y="403.5" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">0</text>
+<line x1="70" x2="940" y1="355.6" y2="355.6" stroke="#1C2530">
+</line>
+<text x="62" y="359.1" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">20</text>
+<line x1="70" x2="940" y1="311.1" y2="311.1" stroke="#1C2530">
+</line>
+<text x="62" y="314.6" text-anchor="end" font-size="10" fill="#8796A8" font-family="IBM Plex Mono, monospace">40</text>
+<line x1="70" x2="940" y1="333.3" y2="333.3" stroke="#E3A72F" stroke-width="1.5" stroke-dasharray="14 6">
+</line>
+<text x="80" y="329.3" font-size="10.5" fill="#E3A72F" font-family="IBM Plex Mono, monospace">graniczne &gt; 30</text>
+<line x1="70" x2="940" y1="311.1" y2="311.1" stroke="#FF5D57" stroke-width="1.5" stroke-dasharray="5 4">
+</line>
+<text x="80" y="307.1" font-size="10.5" fill="#FF5D57" font-family="IBM Plex Mono, monospace">nie lecieć &gt; 40</text>
+<polyline fill="none" stroke="#C9D4E0" stroke-width="2" points="70.0,368.9 178.8,366.7 287.5,364.4 396.2,362.2 505.0,360.0 613.8,357.8 722.5,364.4 831.2,373.3 940.0,380.0">
+</polyline>
+<circle cx="70.0" cy="368.9" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="178.8" cy="366.7" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="287.5" cy="364.4" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="396.2" cy="362.2" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="505.0" cy="360.0" r="4.5" fill="#3FB950" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="613.8" cy="357.8" r="4.5" fill="#E3A72F" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="722.5" cy="364.4" r="4.5" fill="#E3A72F" stroke="#0D1218" stroke-width="2">
+</circle>
+<circle cx="831.2" cy="373.3" r="6.5" fill="#FF5D57" stroke="#E6EDF3" stroke-width="2">
+</circle>
+<circle cx="940.0" cy="380.0" r="4.5" fill="#FF5D57" stroke="#0D1218" stroke-width="2">
+</circle>
+<text x="70.0" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">0</text>
+<text x="178.8" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">10</text>
+<text x="287.5" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">20</text>
+<text x="396.2" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">30</text>
+<text x="505.0" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">40</text>
+<text x="613.8" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">50</text>
+<text x="722.5" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">60</text>
+<text x="831.2" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">70</text>
+<text x="940.0" y="420" text-anchor="middle" font-size="11" fill="#9AA7B6" font-family="IBM Plex Mono, monospace">80</text>
+<text x="70.0" y="435" text-anchor="middle" font-size="10" fill="#8796A8">A</text>
+<text x="940.0" y="435" text-anchor="middle" font-size="10" fill="#8796A8">B</text>
+<text x="505" y="435" text-anchor="middle" font-size="10" fill="#8796A8">dystans od A [km]</text>
+<line x1="831.2" x2="831.2" y1="2" y2="404" stroke="#E6EDF3" stroke-opacity=".55" stroke-dasharray="3 3">
+</line>
+</g>
+</svg>
+</section>
+<section aria-labelledby="pts-h" style="background:#111821;border:1px solid #253241;border-radius:14px;padding:16px 0 4px;display:flex;flex-direction:column;gap:10px">
+<div style="padding:0 20px">
+<h2 id="pts-h" style="margin:0;font-size:16px;font-weight:600">Punkty próbkowania</h2>
+<span style="font-size:13px;color:#9AA7B6">9 punktów co 10 km. Wiersz podświetlony razem z mapą i wykresem.</span>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<thead>
+<tr>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap;padding-left:20px">Punkt</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">Km</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">ETA</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">Widzialność</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">Pułap</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">Wiatr / poryw</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">Źródło</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">Status</th>
+<th scope="col" style="text-align:left;font-size:12px;font-weight:600;color:#8796A8;padding:10px 12px;border-bottom:1px solid #253241;white-space:nowrap">
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Szczegóły</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">A · EPWR</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">0</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:30 <span style="color:#9AA7B6">07:30Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">7000 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1800 ft</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">8 / 14 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span> <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C4B1FF;background:rgba(167,139,250,.16)">TAF</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#3FB950;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>Można lecieć</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu A · EPWR" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">P1</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">10</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:33 <span style="color:#9AA7B6">07:33Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">9000 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">2600 ft <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">9 / 15 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#3FB950;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>Można lecieć</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu P1" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">P2</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">20</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:36 <span style="color:#9AA7B6">07:36Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">9000 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">brak BKN/OVC</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">10 / 16 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#3FB950;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>Można lecieć</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu P2" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">P3</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">30</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:40 <span style="color:#9AA7B6">07:40Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">8000 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">2200 ft <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">10 / 17 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#3FB950;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>Można lecieć</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu P3" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">P4</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">40</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:43 <span style="color:#9AA7B6">07:43Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">7000 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1700 ft <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">11 / 18 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#3FB950;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M7.5 12.5l3 3 6-6.5">
+</path>
+</svg>Można lecieć</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu P4" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">P5</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">50</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:46 <span style="color:#9AA7B6">07:46Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">6000 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1400 ft <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">11 / 19 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#E3A72F;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>Warunki graniczne</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu P5" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">P6</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">60</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:49 <span style="color:#9AA7B6">07:49Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">4000 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1100 ft <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">9 / 16 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#E3A72F;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3.2L2.3 20.2h19.4L12 3.2z">
+</path>
+<path d="M12 9.5v5">
+</path>
+<path d="M12 17.6v.1">
+</path>
+</svg>Warunki graniczne</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu P6" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="background:rgba(77,163,255,.08)">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">P7</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">70</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:53 <span style="color:#9AA7B6">07:53Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">2500 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">900 ft <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">7 / 12 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#FF5D57;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>Nie lecieć</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu P7" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+<tr style="">
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-weight:500">B · EPJG</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">80</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">08:56 <span style="color:#9AA7B6">07:56Z</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">1200 m</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">400 ft <span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#C9D4E0;background:transparent;border:1px dashed #5F6F82">Szacowane</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums">5 / 9 kt</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.03em;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#8CC4FF;background:rgba(77,163,255,.14)">Model</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap">
+<span style="display:inline-flex;align-items:center;gap:6px;color:#FF5D57;font-weight:500">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5">
+</circle>
+<path d="M5.3 5.3l13.4 13.4">
+</path>
+</svg>Nie lecieć</span>
+</td>
+<td style="padding:10px 12px;border-bottom:1px solid #1C2530;white-space:nowrap;text-align:right">
+<a href="Szczegoly.dc.html" aria-label="Szczegóły punktu B · EPJG" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#9AA7B6">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1800}}">
+class Component extends DCLogic {
+renderVals() {
+const showAll = !!(this.state && this.state.showAll);
+return {
+showAll: showAll,
+toggleReasons: () => this.setState({ showAll: !showAll }),
+toggleLabel: showAll ? 'Pokaż tylko główne przyczyny' : 'Pokaż wszystkie przyczyny (13)'
+};
+}
+}
+</script>
+
+
+</body>
+</html>
