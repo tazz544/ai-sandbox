@@ -1,0 +1,19 @@
+[
+  {
+    "atFraction": 0,
+    "weather": {
+      "visibilityM": 10000,
+      "ceilingFtAgl": "NONE",
+      "ceilingEstimated": false,
+      "windSpeedKt": 12,
+      "windDirectionDeg": 200,
+      "windGustKt": 18,
+      "tempAtCruiseC": 8,
+      "freezingLevelFtAmsl": 9000,
+      "capeJkg": 50,
+      "weatherCode": 0,
+      "source": "MODEL",
+      "windLevelM": 180
+    }
+  }
+]

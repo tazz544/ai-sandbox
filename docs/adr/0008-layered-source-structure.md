@@ -26,6 +26,7 @@ Application code lives in `src/` in five layers — `app`, `domain`, `infrastruc
   | Folder | Holds |
   | --- | --- |
   | `src/app/` | The Planner page and the Route Handlers (ADR-0005) |
+  | `src/app/api/_lib/` | Server-only support code of the Route Handlers — error response, rate limit, request orchestration (ADR-0019) |
   | `src/domain/` | `types.ts`, `schemas.ts`, `geometry/`, `rules/` (one file per rule + index), `profiles.ts`, `assess.ts` |
   | `src/infrastructure/` | `weather/` (the providers, ADR-0011), `geocoding/` |
   | `src/features/` | `planner/`, `result/`, `profiles/` — the UI of each feature |
@@ -48,3 +49,4 @@ Application code lives in `src/` in five layers — `app`, `domain`, `infrastruc
 
 - 2026-12-01 — proposed — drafted by the agent from `PROJECT-SPEC.md` §6 and §12, on the developer's request to align the ADRs with it.
 - 2026-12-01 — accepted — consent: Krzysztof Drozdowski.
+- 2026-12-01 — row `src/app/api/_lib/` added to the table, as ADR-0019 (Details) requires when it is accepted — consent: Krzysztof Drozdowski (demo SDD, ADR-0019 acceptance)

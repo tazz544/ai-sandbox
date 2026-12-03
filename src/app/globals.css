@@ -1,26 +1,212 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* One dark palette: the boards of docs/design.html (Q2). The light theme is a later spec. */
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Surfaces */
+  --background: #0a0e13;
+  --foreground: #e6edf3;
+  --field: #0d1218;
+  --panel: #111821;
+  --map-backdrop: #0d131a;
+  --pressed: #1e2935;
+  --skeleton: #1c2530;
+  --card: var(--panel);
+  --card-foreground: var(--foreground);
+  --popover: var(--panel);
+  --popover-foreground: var(--foreground);
+
+  /* Text */
+  --foreground-soft: #c9d4e0;
+  --muted: var(--field);
+  --muted-foreground: #9aa7b6;
+  --label: #8796a8;
+
+  /* Borders and focus */
+  --border: #253241;
+  --border-strong: #2e3b4c;
+  --input: var(--border-strong);
+  --ring: #4da3ff;
+
+  /* Accent */
+  --primary: #4da3ff;
+  --primary-foreground: #06121f;
+  --primary-soft: rgb(77 163 255 / 0.14);
+  --secondary: var(--pressed);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--pressed);
+  --accent-foreground: var(--foreground);
+  --link: #6cb4ff;
+  --link-hover: #a6d2ff;
+
+  /* Safety banner */
+  --banner: #16130a;
+  --banner-border: #3a3118;
+  --banner-foreground: #e8d9aa;
+  --banner-strong: #f5d57a;
+  --banner-icon: #f2c94c;
+  --banner-chip-border: #4a3e1c;
+
+  /* Errors */
+  --destructive: #ff5d57;
+  --error-text: #ff8a85;
+  --error-soft-text: #f3c1be;
+  --error-surface: rgb(255 93 87 / 0.08);
+  --error-border: rgb(255 93 87 / 0.4);
+
+  /* Status colours of the boards (board 5, "Status: kolor, ikona, etykieta, linia") */
+  --status-go: #3fb950;
+  --status-marginal: #e3a72f;
+  --status-no-go: #ff5d57;
+  --status-unknown: #8b98a8;
+  --status-go-emphasis: #56d364;
+  --status-marginal-emphasis: #f0b847;
+  --status-no-go-emphasis: #ff6b66;
+  --status-unknown-emphasis: #b4c0cd;
+  --status-go-surface: rgb(63 185 80 / 0.13);
+  --status-marginal-surface: rgb(227 167 47 / 0.13);
+  --status-no-go-surface: rgb(255 93 87 / 0.13);
+  --status-unknown-surface: rgb(139 152 168 / 0.15);
+  --source-model-text: #8cc4ff;
+  --source-model-surface: rgb(77 163 255 / 0.14);
+  --source-station-text: #c4b1ff;
+  --source-station-surface: rgb(167 139 250 / 0.16);
+  --source-estimated-text: #c9d4e0;
+  --source-estimated-border: #5f6f82;
+  --source-none-text: #b4c0cd;
+  --source-none-surface: rgb(139 152 168 / 0.15);
+  --chart-cruise-altitude: #6eb5ff;
+  --neutral-soft: rgb(139 152 168 / 0.15);
+
+  /* Radii of the boards: 6, 8, 10, 12, 14 px */
+  --radius: 0.625rem;
+
+  /* Charts and sidebar variables that shadcn/ui expects, on the same palette */
+  --chart-1: var(--status-go);
+  --chart-2: var(--status-marginal);
+  --chart-3: var(--status-no-go);
+  --chart-4: var(--status-unknown);
+  --chart-5: var(--primary);
+  --sidebar: var(--panel);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--pressed);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-field: var(--field);
+  --color-panel: var(--panel);
+  --color-map-backdrop: var(--map-backdrop);
+  --color-pressed: var(--pressed);
+  --color-skeleton: var(--skeleton);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-label: var(--label);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-banner: var(--banner);
+  --color-banner-border: var(--banner-border);
+  --color-banner-foreground: var(--banner-foreground);
+  --color-banner-strong: var(--banner-strong);
+  --color-banner-icon: var(--banner-icon);
+  --color-banner-chip-border: var(--banner-chip-border);
+  --color-destructive: var(--destructive);
+  --color-error-text: var(--error-text);
+  --color-error-soft-text: var(--error-soft-text);
+  --color-error-surface: var(--error-surface);
+  --color-error-border: var(--error-border);
+  --color-status-go: var(--status-go);
+  --color-status-marginal: var(--status-marginal);
+  --color-status-no-go: var(--status-no-go);
+  --color-status-unknown: var(--status-unknown);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+  --font-heading: var(--font-sans);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.4);
+  --radius-3xl: calc(var(--radius) * 1.8);
+  --radius-4xl: calc(var(--radius) * 2.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  a {
+    @apply text-link hover:text-link-hover;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.heli-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.heli-marker {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--map-backdrop);
 }

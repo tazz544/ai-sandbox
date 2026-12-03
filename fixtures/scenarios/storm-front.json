@@ -1,0 +1,53 @@
+[
+  {
+    "atFraction": 0,
+    "weather": {
+      "visibilityM": 9000,
+      "ceilingFtAgl": "NONE",
+      "ceilingEstimated": false,
+      "windSpeedKt": 15,
+      "windDirectionDeg": 220,
+      "windGustKt": 22,
+      "tempAtCruiseC": 12,
+      "freezingLevelFtAmsl": 10000,
+      "capeJkg": 800,
+      "weatherCode": 3,
+      "source": "MODEL",
+      "windLevelM": 180
+    }
+  },
+  {
+    "atFraction": 0.55,
+    "weather": {
+      "visibilityM": 5000,
+      "ceilingFtAgl": 2500,
+      "ceilingEstimated": false,
+      "windSpeedKt": 22,
+      "windDirectionDeg": 250,
+      "windGustKt": 35,
+      "tempAtCruiseC": 10,
+      "freezingLevelFtAmsl": 9500,
+      "capeJkg": 1200,
+      "weatherCode": 96,
+      "source": "MODEL",
+      "windLevelM": 180
+    }
+  },
+  {
+    "atFraction": 1,
+    "weather": {
+      "visibilityM": 8000,
+      "ceilingFtAgl": "NONE",
+      "ceilingEstimated": false,
+      "windSpeedKt": 14,
+      "windDirectionDeg": 210,
+      "windGustKt": 20,
+      "tempAtCruiseC": 11,
+      "freezingLevelFtAmsl": 10000,
+      "capeJkg": 200,
+      "weatherCode": 1,
+      "source": "MODEL",
+      "windLevelM": 180
+    }
+  }
+]

@@ -31,9 +31,10 @@ Build the UI from shadcn/ui components, added to the repository as source files 
 
 ## State
 
-- Not set up yet: shadcn/ui is not initialised and no component has been added. Its configuration (style, base colour) is not decided — the developer decides it when the library is set up.
+- Not set up yet: shadcn/ui is not initialised and no component has been added. Configuration decided 2026-12-01 (spec F5 P2): CLI default style and neutral base; CSS variables on; dark palette from boards in `globals.css`; aliases `ui`→`@/shared/ui`, `components`→`@/shared/components`, `utils`→`@/shared/utils`, `lib`→`@/shared`, `hooks`→`@/shared/hooks`; default icon library plus local SVGs for board-only glyphs.
 
 ## Changelog
 
 - 2026-12-01 — proposed — drafted by the agent from the developer's choice of shadcn/ui; the placement under `src/shared/ui/` is the agent's proposal.
 - 2026-12-01 — accepted, including the placement under `src/shared/ui/`; State updated accordingly — consent: Krzysztof Drozdowski.
+- 2026-12-01 — State: shadcn CLI configuration for F5 (style, palette, aliases) — consent: Krzysztof Drozdowski (demo SDD).

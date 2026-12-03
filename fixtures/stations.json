@@ -1,0 +1,122 @@
+[
+  {
+    "icao": "EPWR",
+    "name": "Wrocław-Strachowice",
+    "lat": 51.1032,
+    "lon": 16.8998
+  },
+  {
+    "icao": "EPWA",
+    "name": "Warszawa-Chopin",
+    "lat": 52.1657,
+    "lon": 20.9671
+  },
+  {
+    "icao": "EPKK",
+    "name": "Kraków-Balice",
+    "lat": 50.0777,
+    "lon": 19.7848
+  },
+  {
+    "icao": "EPGD",
+    "name": "Gdańsk-Rębiechowo",
+    "lat": 54.3776,
+    "lon": 18.4662
+  },
+  {
+    "icao": "EPPO",
+    "name": "Poznań-Ławica",
+    "lat": 52.421,
+    "lon": 16.8263
+  },
+  {
+    "icao": "EPKT",
+    "name": "Katowice-Pyrzowice",
+    "lat": 50.4743,
+    "lon": 19.08
+  },
+  {
+    "icao": "EPRZ",
+    "name": "Rzeszów-Jasionka",
+    "lat": 50.11,
+    "lon": 22.019
+  },
+  {
+    "icao": "EPLL",
+    "name": "Łódź-Lublinek",
+    "lat": 51.7219,
+    "lon": 19.3981
+  },
+  {
+    "icao": "EPBY",
+    "name": "Bydgoszcz",
+    "lat": 53.0968,
+    "lon": 17.9777
+  },
+  {
+    "icao": "EPSY",
+    "name": "Olsztyn-Mazury",
+    "lat": 53.584,
+    "lon": 20.9378
+  },
+  {
+    "icao": "EPZG",
+    "name": "Zielona Góra",
+    "lat": 52.1385,
+    "lon": 15.7986
+  },
+  {
+    "icao": "EPSC",
+    "name": "Szczecin-Goleniów",
+    "lat": 53.5847,
+    "lon": 14.9022
+  },
+  {
+    "icao": "EPMO",
+    "name": "Modlin",
+    "lat": 52.4511,
+    "lon": 20.6518
+  },
+  {
+    "icao": "EPBJ",
+    "name": "Białystok-Krywlanty",
+    "lat": 53.0997,
+    "lon": 23.1737
+  },
+  {
+    "icao": "EPLB",
+    "name": "Lublin",
+    "lat": 51.2403,
+    "lon": 22.7136
+  },
+  {
+    "icao": "EPKS",
+    "name": "Krosno",
+    "lat": 49.4739,
+    "lon": 21.6781
+  },
+  {
+    "icao": "EPRA",
+    "name": "Radom",
+    "lat": 51.3892,
+    "lon": 21.2133
+  },
+  {
+    "icao": "EPCE",
+    "name": "Cewice",
+    "lat": 54.4178,
+    "lon": 17.7514
+  },
+  {
+    "icao": "EPIO",
+    "name": "Opole-Polska Nowa Wieś",
+    "lat": 50.6667,
+    "lon": 17.9167
+  },
+  {
+    "icao": "EPLO",
+    "name": "Lębork",
+    "lat": 54.5442,
+    "lon": 17.8486
+  }
+]
